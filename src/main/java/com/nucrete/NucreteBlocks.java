@@ -52,7 +52,9 @@ public final class NucreteBlocks {
     /** Variants whose textures connect (Fusion {@code connecting} / {@code full}). */
     public static final Set<String> CTM = Set.of(
             "darkpanel", "darkpanel2", "darkstripes", "lightpanel", "lightpanel2", "lightstripe",
-            "example_connecting", "example_glow_core", "example_glow_panel");
+            "example_connecting", "example_glow_core", "example_glow_panel", "example_glow_core_anim");
+    /** Connecting blocks using the SIMPLE (4x4, square) layout so they can ALSO be animated + emissive. */
+    public static final Set<String> SIMPLE_ANIMATED = Set.of("example_glow_core_anim");
     /** Variants using a 3x3 continuous (running-bond) sheet (Fusion {@code continuous}). */
     public static final Set<String> CONTINUOUS = Set.of(
             "darktiles", "lighttiles", "example_bricks", "example_redbricks");
@@ -60,10 +62,10 @@ public final class NucreteBlocks {
     public static final Set<String> ANIMATED_CONTINUOUS = Set.of();
     /** Blocks rendered as a static base + a glow overlay layer (only the overlay glows; base is normal). */
     public static final Set<String> OVERLAY = Set.of(
-            "example_embers", "example_glow_red", "example_redvein", "example_glow_core_anim");
+            "example_embers", "example_glow_red", "example_redvein");
     /** Overlay blocks whose glow layer is animated. */
     public static final Set<String> OVERLAY_ANIMATED = Set.of(
-            "example_embers", "example_redvein", "example_glow_core_anim");
+            "example_embers", "example_redvein");
     /** Horizontal-only (4-side) directional blocks. */
     public static final Set<String> DIRECTIONAL_H = Set.of("example_directional_h");
     /** Blocks with different top/side/bottom faces (vanilla {@code cube_bottom_top} model). */

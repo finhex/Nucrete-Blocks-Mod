@@ -41,14 +41,17 @@ public class NucreteFusionModelProvider implements DataProvider {
         // the bright parts (blue core / blue field) visibly glow.
         for (String name : NucreteBlocks.CTM) {
             tasks.add(DataProvider.saveStable(cache, connectingModel(name), modelPath.json(blockModel(name))));
-            tasks.add(DataProvider.saveStable(cache,
-                    connectingMeta(NucreteBlocks.EMISSIVE_CONNECTING.contains(name)), mcmeta(name + "_full")));
+            JsonObject meta = NucreteBlocks.SIMPLE_ANIMATED.contains(name)
+                    ? simpleAnimMeta()                                            // connecting (simple) + emissive + animation
+                    : connectingMeta(NucreteBlocks.EMISSIVE_CONNECTING.contains(name));
+            tasks.add(DataProvider.saveStable(cache, meta, mcmeta(name + "_full")));
         }
         // continuous (running-bond) blocks
         for (String name : NucreteBlocks.CONTINUOUS) {
             tasks.add(DataProvider.saveStable(cache, baseModel(name, name + "_continuous"), modelPath.json(blockModel(name))));
+            int n = name.equals("example_redbricks") ? 6 : 3;   // bigger unit -> varies more left-to-right
             tasks.add(DataProvider.saveStable(cache,
-                    NucreteBlocks.ANIMATED_CONTINUOUS.contains(name) ? continuousAnimMeta() : continuousMeta(),
+                    NucreteBlocks.ANIMATED_CONTINUOUS.contains(name) ? continuousAnimMeta() : continuousMeta(n),
                     mcmeta(name + "_continuous")));
         }
         // base + glow-overlay blocks (some parts glow; vanilla two-layer model, neoforge_data emissive)
@@ -172,19 +175,32 @@ public class NucreteFusionModelProvider implements DataProvider {
         return wrap(fusion);
     }
 
-    private static JsonObject continuousMeta() {
+    private static JsonObject continuousMeta(int n) {
         JsonObject fusion = new JsonObject();
         fusion.addProperty("type", "continuous");
-        fusion.addProperty("rows", 3);
-        fusion.addProperty("columns", 3);
+        fusion.addProperty("rows", n);
+        fusion.addProperty("columns", n);
         return wrap(fusion);
     }
 
-    /** Continuous + vanilla animation (a 48x48 sheet is square, so it can be frame-animated). */
+    /** Continuous + vanilla animation (a square sheet can be frame-animated). */
     private static JsonObject continuousAnimMeta() {
-        JsonObject root = continuousMeta();
+        JsonObject root = continuousMeta(3);
         JsonObject animation = new JsonObject();
         animation.addProperty("frametime", 2);
+        root.add("animation", animation);
+        return root;
+    }
+
+    /** Connecting (simple layout) + emissive + vanilla animation (simple = 64x64 square -> animatable). */
+    private static JsonObject simpleAnimMeta() {
+        JsonObject fusion = new JsonObject();
+        fusion.addProperty("type", "connecting");
+        fusion.addProperty("layout", "simple");
+        fusion.addProperty("emissive", true);
+        JsonObject root = wrap(fusion);
+        JsonObject animation = new JsonObject();
+        animation.addProperty("frametime", 3);
         root.add("animation", animation);
         return root;
     }
