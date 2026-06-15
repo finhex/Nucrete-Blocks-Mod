@@ -1,0 +1,105 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+version = mod_version
+group = mod_group_id
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    mavenCentral()
+    // Fusion (Connected Textures) is published on the Modrinth maven.
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
+}
+
+neoForge {
+    version = neo_version
+
+    // Uses the official Mojang mappings (default for NeoForge).
+    parchment {
+        // left unset to keep zero extra network dependencies; uncomment to enable richer param names:
+        // minecraftVersion = "1.21.1"
+        // mappingsVersion = "2024.11.17"
+    }
+
+    runs {
+        client {
+            client()
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
+        data {
+            data()
+            // Generate for our mod id; write to src/generated/resources; read existing assets (textures) from src/main/resources.
+            programArguments.addAll '--mod', mod_id, '--all',
+                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+    }
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// 'localRuntime' = present for dev runs (runClient/runData) but NOT published as a dependency.
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
+dependencies {
+    // Fusion (Connected Textures) provides connected/random textures at runtime.
+    // The connection logic is entirely resource-pack driven (JSON + .mcmeta), so no
+    // compile-time dependency is required — Fusion is only needed at runtime. It is declared
+    // as a required CLIENT mod in META-INF/neoforge.mods.toml so users install it.
+    localRuntime "maven.modrinth:fusion-connected-textures:1.2.12-neoforge-mc1.21.1"
+}
+
+// Expand build properties into neoforge.mods.toml
+var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
+    var replaceProperties = [
+            minecraft_version      : '1.21.1',
+            minecraft_version_range: '[1.21.1, 1.22)',
+            neo_version            : neo_version,
+            neo_version_range      : '[21.1.0,)',
+            loader_version_range   : '[4,)',
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description
+    ]
+    inputs.properties replaceProperties
+    expand replaceProperties
+    from "src/main/templates"
+    into "build/generated/sources/modMetadata"
+}
+
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+// Include resources produced by data generation (./gradlew runData).
+sourceSets.main.resources { srcDir 'src/generated/resources' }

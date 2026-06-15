@@ -1,0 +1,23 @@
+# Gradle / build
+build/
+.gradle/
+run/
+run-data/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+eclipse/
+
+# OS
+.DS_Store
+
+# Python tooling
+__pycache__/
+*.pyc

@@ -1,0 +1,9 @@
+{
+  "type": "base",
+  "parent": "minecraft:block/cube_all",
+  "loader": "fusion:model",
+  "textures": {
+    "all": "nucrete:block/darktiles_continuous",
+    "particle": "nucrete:block/darktiles"
+  }
+}

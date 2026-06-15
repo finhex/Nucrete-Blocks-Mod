@@ -1,0 +1,148 @@
+package com.nucrete;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Registry for all nucrete blocks.
+ *
+ * <p>Block characteristics are ported faithfully from Chisel 2 (GTNH 2.16.15):
+ * <ul>
+ *   <li>Material {@code rock} -> requires a pickaxe, opaque full cube.</li>
+ *   <li>{@code setHardness(5.0F)} -> {@code .strength(5.0F, ...)} (same destroy speed).</li>
+ *   <li>{@code setResistance(10.0F)} in 1.7.10 yields an effective blast resistance of
+ *       {@code 10 * 3 / 5 = 6.0} (identical to vanilla stone), so the faithful modern value is 6.0F.</li>
+ *   <li>Stone step/break sounds.</li>
+ * </ul>
+ */
+public final class NucreteBlocks {
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Nucrete.MOD_ID);
+    public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Nucrete.MOD_ID);
+    public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Nucrete.MOD_ID);
+
+    /** Registered in creative-tab / Chisel-metadata order. */
+    public static final Map<String, DeferredBlock<Block>> ALL = new LinkedHashMap<>();
+    public static final List<DeferredItem<BlockItem>> ITEM_LIST = new ArrayList<>();
+
+    /** Variants whose textures connect (Fusion {@code connecting} / {@code full}). */
+    public static final Set<String> CTM = Set.of(
+            "darkpanel", "darkpanel2", "darkstripes", "lightpanel", "lightpanel2", "lightstripe",
+            "example_connecting");
+    /** Variants using a 3x3 continuous (running-bond) sheet (Fusion {@code continuous}). */
+    public static final Set<String> CONTINUOUS = Set.of("darktiles", "lighttiles", "example_bricks");
+    /** Blocks with different top/side/bottom faces (vanilla {@code cube_bottom_top} model). */
+    public static final Set<String> MULTISIDE = Set.of("example_machine");
+    /** Creative-only example blocks: shown in a separate tab, no recipes / not in the nucrete tag. */
+    public static final Set<String> EXAMPLE_NAMES =
+            Set.of("example_connecting", "example_bricks", "example_machine");
+
+    /** Item tag holding all nucrete blocks — used as the stonecutter ingredient (the "chisel"). */
+    public static final TagKey<Item> NUCRETE_ITEM =
+            ItemTags.create(ResourceLocation.fromNamespaceAndPath(Nucrete.MOD_ID, "nucrete"));
+
+    /** Display names (faithful to Chisel 2's lang, disambiguated where Chisel reused "Tiles"). */
+    public static final Map<String, String> DISPLAY_NAMES = Map.ofEntries(
+            Map.entry("darkbreezeblock", "Dark Concrete Breezeblocks"),
+            Map.entry("darkpanel", "Dark Concrete Panel"),
+            Map.entry("darkpanel2", "Dark Concrete Panel II"),
+            Map.entry("darksmooth", "Dark Smooth Concrete"),
+            Map.entry("darkstamped", "Dark Stamped Concrete"),
+            Map.entry("darkstrip", "Dark Concrete Strip"),
+            Map.entry("darkstripes", "Dark Concrete Caution Tape"),
+            Map.entry("darktiles", "Dark Concrete Tiles"),
+            Map.entry("lightbreezeblocks", "Light Concrete Breezeblocks"),
+            Map.entry("lightpanel", "Light Concrete Panel"),
+            Map.entry("lightpanel2", "Light Concrete Panel II"),
+            Map.entry("lightsmooth", "Light Smooth Concrete"),
+            Map.entry("lightstamped", "Light Stamped Concrete"),
+            Map.entry("lightstrip", "Light Concrete Strip"),
+            Map.entry("lightstripe", "Light Concrete Caution Tape"),
+            Map.entry("lighttiles", "Light Concrete Tiles"),
+            Map.entry("example_connecting", "[Example] Connecting Panel"),
+            Map.entry("example_bricks", "[Example] Continuous Bricks"),
+            Map.entry("example_machine", "[Example] Multi-side Machine"));
+
+    // Dark variants (Chisel meta 0-7)
+    public static final DeferredBlock<Block> DARK_BREEZEBLOCK = rock("darkbreezeblock", MapColor.COLOR_GRAY);
+    public static final DeferredBlock<Block> DARK_PANEL       = rock("darkpanel", MapColor.COLOR_GRAY);
+    public static final DeferredBlock<Block> DARK_PANEL_2     = rock("darkpanel2", MapColor.COLOR_GRAY);
+    public static final DeferredBlock<Block> DARK_SMOOTH      = rock("darksmooth", MapColor.COLOR_GRAY);
+    public static final DeferredBlock<Block> DARK_STAMPED     = rock("darkstamped", MapColor.COLOR_GRAY);
+    public static final DeferredBlock<Block> DARK_STRIP       = rock("darkstrip", MapColor.COLOR_GRAY);
+    public static final DeferredBlock<Block> DARK_STRIPES     = rock("darkstripes", MapColor.COLOR_GRAY);
+    public static final DeferredBlock<Block> DARK_TILES       = rock("darktiles", MapColor.COLOR_GRAY);
+
+    // Light variants (Chisel meta 8-15)
+    public static final DeferredBlock<Block> LIGHT_BREEZEBLOCKS = rock("lightbreezeblocks", MapColor.STONE);
+    public static final DeferredBlock<Block> LIGHT_PANEL        = rock("lightpanel", MapColor.STONE);
+    public static final DeferredBlock<Block> LIGHT_PANEL_2      = rock("lightpanel2", MapColor.STONE);
+    public static final DeferredBlock<Block> LIGHT_SMOOTH       = rock("lightsmooth", MapColor.STONE);
+    public static final DeferredBlock<Block> LIGHT_STAMPED      = rock("lightstamped", MapColor.STONE);
+    public static final DeferredBlock<Block> LIGHT_STRIP        = rock("lightstrip", MapColor.STONE);
+    public static final DeferredBlock<Block> LIGHT_STRIPE       = rock("lightstripe", MapColor.STONE);
+    public static final DeferredBlock<Block> LIGHT_TILES        = rock("lighttiles", MapColor.STONE);
+
+    // Creative-only EXAMPLE blocks — registered so you can look at each texture type in-game.
+    public static final DeferredBlock<Block> EXAMPLE_CONNECTING = rock("example_connecting", MapColor.COLOR_BLUE);
+    public static final DeferredBlock<Block> EXAMPLE_BRICKS     = rock("example_bricks", MapColor.COLOR_RED);
+    public static final DeferredBlock<Block> EXAMPLE_MACHINE    = rock("example_machine", MapColor.METAL);
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register(
+            "nucrete",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.nucrete"))
+                    .icon(() -> new ItemStack(LIGHT_PANEL.get()))
+                    .displayItems((params, output) -> ALL.forEach((name, block) -> {
+                        if (!EXAMPLE_NAMES.contains(name)) output.accept(block.get());
+                    }))
+                    .build());
+
+    /** Separate creative tab holding only the example blocks (purely to look at). */
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXAMPLES_TAB = CREATIVE_TABS.register(
+            "nucrete_examples",
+            () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.nucrete_examples"))
+                    .icon(() -> new ItemStack(EXAMPLE_BRICKS.get()))
+                    .displayItems((params, output) -> ALL.forEach((name, block) -> {
+                        if (EXAMPLE_NAMES.contains(name)) output.accept(block.get());
+                    }))
+                    .build());
+
+    private NucreteBlocks() {}
+
+    /** Registers a stone-like nucrete block + its block item, in order. */
+    private static DeferredBlock<Block> rock(String name, MapColor color) {
+        DeferredBlock<Block> block = BLOCKS.register(name, () -> new Block(
+                BlockBehaviour.Properties.of()
+                        .mapColor(color)
+                        .strength(5.0F, 6.0F)          // hardness 5.0 (Chisel), blast resistance 6.0 (== Chisel's 10)
+                        .requiresCorrectToolForDrops() // needs a pickaxe, like stone
+                        .sound(SoundType.STONE)));
+        DeferredItem<BlockItem> item = ITEMS.registerSimpleBlockItem(name, block);
+        ALL.put(name, block);
+        ITEM_LIST.add(item);
+        return block;
+    }
+}

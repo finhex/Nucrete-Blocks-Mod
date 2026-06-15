@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "S": {
+      "item": "minecraft:sand"
+    },
+    "X": {
+      "item": "minecraft:gravel"
+    },
+    "Y": {
+      "item": "minecraft:clay_ball"
+    }
+  },
+  "pattern": [
+    "XYX",
+    "SXS",
+    "XYX"
+  ],
+  "result": {
+    "count": 8,
+    "id": "nucrete:darkbreezeblock"
+  }
+}

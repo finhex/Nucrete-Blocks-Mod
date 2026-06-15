@@ -1,0 +1,21 @@
+// 1.21.1	2026-06-15T16:14:08.744138521	Nucrete Fusion Models & Texture Metadata
+4b6ab1df3ce9d26e1a9df6542fcc640e45c1c50a assets/nucrete/models/block/darkpanel.json
+476a61c6936d29b10369e428f338cac1433aa8cf assets/nucrete/models/block/darkpanel2.json
+3526d99b4c3ca5acafaf41e6d228571d135d97f2 assets/nucrete/models/block/darkstripes.json
+da3e0f3d471a933d2794049bae3d08f6ef0fafd5 assets/nucrete/models/block/darktiles.json
+d3d444f47eca7981b99cd0c74e8da984d5256faa assets/nucrete/models/block/example_bricks.json
+a9bf5227376286df6542bf1503606e71cf5b36bd assets/nucrete/models/block/example_connecting.json
+f582a9305c3381cc4d4c51f01a27c2eab453553e assets/nucrete/models/block/lightpanel.json
+808ca988dc3d8ed610b661bcb93be221f9ea8917 assets/nucrete/models/block/lightpanel2.json
+6ef8d343cc05852487ffddea0544f2f9a059e585 assets/nucrete/models/block/lightstripe.json
+923770e2d40edbf12b81392853541f7fbd459ee9 assets/nucrete/models/block/lighttiles.json
+7f083fdda08b0897dcd7e7df337925d0f7a9022b assets/nucrete/textures/block/darkpanel2_full.png.mcmeta
+7f083fdda08b0897dcd7e7df337925d0f7a9022b assets/nucrete/textures/block/darkpanel_full.png.mcmeta
+7f083fdda08b0897dcd7e7df337925d0f7a9022b assets/nucrete/textures/block/darkstripes_full.png.mcmeta
+58b512ea2400cdc7f936b4ab0d87b48ca7d641d0 assets/nucrete/textures/block/darktiles_continuous.png.mcmeta
+58b512ea2400cdc7f936b4ab0d87b48ca7d641d0 assets/nucrete/textures/block/example_bricks_continuous.png.mcmeta
+7f083fdda08b0897dcd7e7df337925d0f7a9022b assets/nucrete/textures/block/example_connecting_full.png.mcmeta
+7f083fdda08b0897dcd7e7df337925d0f7a9022b assets/nucrete/textures/block/lightpanel2_full.png.mcmeta
+7f083fdda08b0897dcd7e7df337925d0f7a9022b assets/nucrete/textures/block/lightpanel_full.png.mcmeta
+7f083fdda08b0897dcd7e7df337925d0f7a9022b assets/nucrete/textures/block/lightstripe_full.png.mcmeta
+58b512ea2400cdc7f936b4ab0d87b48ca7d641d0 assets/nucrete/textures/block/lighttiles_continuous.png.mcmeta

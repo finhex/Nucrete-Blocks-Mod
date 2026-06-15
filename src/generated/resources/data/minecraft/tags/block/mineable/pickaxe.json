@@ -1,0 +1,23 @@
+{
+  "values": [
+    "nucrete:darkbreezeblock",
+    "nucrete:darkpanel",
+    "nucrete:darkpanel2",
+    "nucrete:darksmooth",
+    "nucrete:darkstamped",
+    "nucrete:darkstrip",
+    "nucrete:darkstripes",
+    "nucrete:darktiles",
+    "nucrete:lightbreezeblocks",
+    "nucrete:lightpanel",
+    "nucrete:lightpanel2",
+    "nucrete:lightsmooth",
+    "nucrete:lightstamped",
+    "nucrete:lightstrip",
+    "nucrete:lightstripe",
+    "nucrete:lighttiles",
+    "nucrete:example_connecting",
+    "nucrete:example_bricks",
+    "nucrete:example_machine"
+  ]
+}

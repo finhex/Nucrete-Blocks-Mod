@@ -1,0 +1,23 @@
+{
+  "block.nucrete.darkbreezeblock": "Dark Concrete Breezeblocks",
+  "block.nucrete.darkpanel": "Dark Concrete Panel",
+  "block.nucrete.darkpanel2": "Dark Concrete Panel II",
+  "block.nucrete.darksmooth": "Dark Smooth Concrete",
+  "block.nucrete.darkstamped": "Dark Stamped Concrete",
+  "block.nucrete.darkstrip": "Dark Concrete Strip",
+  "block.nucrete.darkstripes": "Dark Concrete Caution Tape",
+  "block.nucrete.darktiles": "Dark Concrete Tiles",
+  "block.nucrete.example_bricks": "[Example] Continuous Bricks",
+  "block.nucrete.example_connecting": "[Example] Connecting Panel",
+  "block.nucrete.example_machine": "[Example] Multi-side Machine",
+  "block.nucrete.lightbreezeblocks": "Light Concrete Breezeblocks",
+  "block.nucrete.lightpanel": "Light Concrete Panel",
+  "block.nucrete.lightpanel2": "Light Concrete Panel II",
+  "block.nucrete.lightsmooth": "Light Smooth Concrete",
+  "block.nucrete.lightstamped": "Light Stamped Concrete",
+  "block.nucrete.lightstrip": "Light Concrete Strip",
+  "block.nucrete.lightstripe": "Light Concrete Caution Tape",
+  "block.nucrete.lighttiles": "Light Concrete Tiles",
+  "itemGroup.nucrete": "Nucrete Blocks",
+  "itemGroup.nucrete_examples": "Nucrete Examples"
+}

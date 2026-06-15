@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "nucrete:block/example_machine_bottom",
+    "side": "nucrete:block/example_machine_side",
+    "top": "nucrete:block/example_machine_top"
+  }
+}

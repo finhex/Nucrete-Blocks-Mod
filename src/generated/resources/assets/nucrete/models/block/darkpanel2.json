@@ -1,0 +1,14 @@
+{
+  "type": "connecting",
+  "parent": "minecraft:block/cube_all",
+  "connections": [
+    {
+      "type": "is_same_block"
+    }
+  ],
+  "loader": "fusion:model",
+  "textures": {
+    "all": "nucrete:block/darkpanel2_full",
+    "particle": "nucrete:block/darkpanel2"
+  }
+}
