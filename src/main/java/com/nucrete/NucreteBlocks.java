@@ -122,9 +122,10 @@ public final class NucreteBlocks {
     public static final DeferredBlock<Block> EXAMPLE_BRICKS     = rock("example_bricks", MapColor.COLOR_RED);
     public static final DeferredBlock<Block> EXAMPLE_MACHINE    = rock("example_machine", MapColor.METAL);
     public static final DeferredBlock<Block> EXAMPLE_DIRECTIONAL = directional("example_directional", MapColor.METAL);
-    public static final DeferredBlock<Block> EXAMPLE_GLOW_CORE   = glow("example_glow_core", MapColor.COLOR_BLUE, 12);
-    public static final DeferredBlock<Block> EXAMPLE_ANIMATED    = glow("example_animated", MapColor.COLOR_CYAN, 7);
-    public static final DeferredBlock<Block> EXAMPLE_LAMP        = glow("example_lamp", MapColor.COLOR_ORANGE, 15);
+    // Emission is purely visual (Fusion emissive textures render full-bright); no world light added.
+    public static final DeferredBlock<Block> EXAMPLE_GLOW_CORE   = rock("example_glow_core", MapColor.COLOR_BLUE);
+    public static final DeferredBlock<Block> EXAMPLE_ANIMATED    = rock("example_animated", MapColor.COLOR_CYAN);
+    public static final DeferredBlock<Block> EXAMPLE_LAMP        = rock("example_lamp", MapColor.COLOR_ORANGE);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register(
             "nucrete",
@@ -169,11 +170,6 @@ public final class NucreteBlocks {
 
     private static DeferredBlock<Block> rock(String name, MapColor color) {
         return register(name, () -> new Block(props(color)));
-    }
-
-    /** Light-emitting block (lightLevel = {@code light}). */
-    private static DeferredBlock<Block> glow(String name, MapColor color, int light) {
-        return register(name, () -> new Block(props(color).lightLevel(s -> light)));
     }
 
     /** Block that faces the direction it was placed. */

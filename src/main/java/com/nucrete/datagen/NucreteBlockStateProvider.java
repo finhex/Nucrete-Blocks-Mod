@@ -20,19 +20,14 @@ public class NucreteBlockStateProvider extends BlockStateProvider {
     protected void registerStatesAndModels() {
         NucreteBlocks.ALL.forEach((name, holder) -> {
             var block = holder.get();
-            if (NucreteBlocks.CTM.contains(name) || NucreteBlocks.CONTINUOUS.contains(name)) {
+            if (NucreteBlocks.CTM.contains(name) || NucreteBlocks.CONTINUOUS.contains(name)
+                    || NucreteBlocks.ANIMATED.contains(name) || NucreteBlocks.LAMP.contains(name)) {
                 // Fusion model — emitted by NucreteFusionModelProvider, so reference it unchecked.
                 simpleBlock(block, new ModelFile.UncheckedModelFile(modLoc("block/" + name)));
             } else if (NucreteBlocks.MULTISIDE.contains(name)) {
                 simpleBlock(block, models().cubeBottomTop(name,
                         modLoc("block/" + name + "_side"),
                         modLoc("block/" + name + "_bottom"),
-                        modLoc("block/" + name + "_top")));
-            } else if (NucreteBlocks.LAMP.contains(name)) {
-                // animated sides + a separate top/bottom cover texture
-                simpleBlock(block, models().cubeBottomTop(name,
-                        modLoc("block/" + name + "_side"),
-                        modLoc("block/" + name + "_top"),
                         modLoc("block/" + name + "_top")));
             } else if (NucreteBlocks.DIRECTIONAL.contains(name)) {
                 // faces the placed direction (front/side/top), rotated by FACING

@@ -15,13 +15,17 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 /**
- * Generates the Fusion-specific files the vanilla model providers can't:
- * <ul>
- *   <li>connecting/random block models (custom {@code fusion:model} loader), and</li>
- *   <li>the {@code <texture>.png.mcmeta} files that tell Fusion each sheet's type/layout.</li>
- * </ul>
+ * Generates the Fusion-specific files the vanilla model providers can't: the custom
+ * {@code fusion:model} block models and the {@code <texture>.png.mcmeta} files that tell
+ * Fusion each texture's type (connecting / continuous / base) and properties.
+ *
+ * <p>Emission is done the Fusion-native way: {@code "emissive": true} in a texture's
+ * {@code fusion} metadata makes that texture render full-bright (works on connecting, base,
+ * continuous, ...). It can be combined with vanilla {@code animation} metadata.
  */
 public class NucreteFusionModelProvider implements DataProvider {
+    private static final String GLOW_CORE = "example_glow_core";
+
     private final PackOutput.PathProvider modelPath;
     private final Path assetsRoot;
 
@@ -33,20 +37,26 @@ public class NucreteFusionModelProvider implements DataProvider {
     @Override
     public CompletableFuture<?> run(CachedOutput cache) {
         List<CompletableFuture<?>> tasks = new ArrayList<>();
+
+        // connecting blocks (panels, caution-tape, glow core). glow core is emissive.
         for (String name : NucreteBlocks.CTM) {
             tasks.add(DataProvider.saveStable(cache, connectingModel(name), modelPath.json(blockModel(name))));
-            tasks.add(DataProvider.saveStable(cache, connectingMeta(), mcmeta(name + "_full")));
+            tasks.add(DataProvider.saveStable(cache, connectingMeta(name.equals(GLOW_CORE)), mcmeta(name + "_full")));
         }
+        // continuous (running-bond) blocks
         for (String name : NucreteBlocks.CONTINUOUS) {
-            tasks.add(DataProvider.saveStable(cache, baseModel(name), modelPath.json(blockModel(name))));
+            tasks.add(DataProvider.saveStable(cache, baseModel(name, name + "_continuous"), modelPath.json(blockModel(name))));
             tasks.add(DataProvider.saveStable(cache, continuousMeta(), mcmeta(name + "_continuous")));
         }
-        // vanilla animation metadata for animated textures
+        // fully-emissive animated blocks (whole block glows + animates)
         for (String name : NucreteBlocks.ANIMATED) {
-            tasks.add(DataProvider.saveStable(cache, animationMeta(), mcmeta(name)));
+            tasks.add(DataProvider.saveStable(cache, baseModel(name, name), modelPath.json(blockModel(name))));
+            tasks.add(DataProvider.saveStable(cache, baseEmissiveAnimMeta(), mcmeta(name)));
         }
+        // lamps: emissive animated sides + a plain top/bottom cover
         for (String name : NucreteBlocks.LAMP) {
-            tasks.add(DataProvider.saveStable(cache, animationMeta(), mcmeta(name + "_side")));
+            tasks.add(DataProvider.saveStable(cache, lampModel(name), modelPath.json(blockModel(name))));
+            tasks.add(DataProvider.saveStable(cache, baseEmissiveAnimMeta(), mcmeta(name + "_side")));
         }
         return CompletableFuture.allOf(tasks.toArray(CompletableFuture[]::new));
     }
@@ -56,14 +66,7 @@ public class NucreteFusionModelProvider implements DataProvider {
         return "Nucrete Fusion Models & Texture Metadata";
     }
 
-    private static ResourceLocation blockModel(String name) {
-        return ResourceLocation.fromNamespaceAndPath(Nucrete.MOD_ID, "block/" + name);
-    }
-
-    private Path mcmeta(String texture) {
-        return assetsRoot.resolve(Nucrete.MOD_ID + "/textures/block/" + texture + ".png.mcmeta");
-    }
-
+    // ---- models ----
     private static JsonObject connectingModel(String name) {
         JsonObject model = fusionModel("connecting", name + "_full", name);
         JsonObject same = new JsonObject();
@@ -74,8 +77,22 @@ public class NucreteFusionModelProvider implements DataProvider {
         return model;
     }
 
-    private static JsonObject baseModel(String name) {
-        return fusionModel("base", name + "_continuous", name);
+    private static JsonObject baseModel(String name, String allTexture) {
+        return fusionModel("base", allTexture, name);
+    }
+
+    private static JsonObject lampModel(String name) {
+        JsonObject model = new JsonObject();
+        model.addProperty("loader", "fusion:model");
+        model.addProperty("type", "base");
+        model.addProperty("parent", "minecraft:block/cube_bottom_top");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("side", "nucrete:block/" + name + "_side");
+        textures.addProperty("top", "nucrete:block/" + name + "_top");
+        textures.addProperty("bottom", "nucrete:block/" + name + "_top");
+        textures.addProperty("particle", "nucrete:block/" + name + "_side");
+        model.add("textures", textures);
+        return model;
     }
 
     private static JsonObject fusionModel(String type, String allTexture, String particleTexture) {
@@ -90,19 +107,13 @@ public class NucreteFusionModelProvider implements DataProvider {
         return model;
     }
 
-    private static JsonObject connectingMeta() {
+    // ---- texture metadata ----
+    private static JsonObject connectingMeta(boolean emissive) {
         JsonObject fusion = new JsonObject();
         fusion.addProperty("type", "connecting");
         fusion.addProperty("layout", "full");
+        if (emissive) fusion.addProperty("emissive", true);
         return wrap(fusion);
-    }
-
-    private static JsonObject animationMeta() {
-        JsonObject animation = new JsonObject();
-        animation.addProperty("frametime", 4);
-        JsonObject root = new JsonObject();
-        root.add("animation", animation);   // vanilla animation, not under "fusion"
-        return root;
     }
 
     private static JsonObject continuousMeta() {
@@ -113,9 +124,30 @@ public class NucreteFusionModelProvider implements DataProvider {
         return wrap(fusion);
     }
 
+    /** Fusion base + emissive (full-bright) combined with vanilla animation. */
+    private static JsonObject baseEmissiveAnimMeta() {
+        JsonObject fusion = new JsonObject();
+        fusion.addProperty("type", "base");
+        fusion.addProperty("emissive", true);
+        JsonObject animation = new JsonObject();
+        animation.addProperty("frametime", 4);
+        JsonObject root = new JsonObject();
+        root.add("fusion", fusion);
+        root.add("animation", animation);
+        return root;
+    }
+
     private static JsonObject wrap(JsonObject fusion) {
         JsonObject root = new JsonObject();
         root.add("fusion", fusion);
         return root;
+    }
+
+    private static ResourceLocation blockModel(String name) {
+        return ResourceLocation.fromNamespaceAndPath(Nucrete.MOD_ID, "block/" + name);
+    }
+
+    private Path mcmeta(String texture) {
+        return assetsRoot.resolve(Nucrete.MOD_ID + "/textures/block/" + texture + ".png.mcmeta");
     }
 }
