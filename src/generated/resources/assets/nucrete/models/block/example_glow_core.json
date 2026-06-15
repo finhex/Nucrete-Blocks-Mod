@@ -1,14 +1,111 @@
 {
   "type": "connecting",
-  "parent": "minecraft:block/cube_all",
   "connections": [
     {
       "type": "is_same_block"
     }
   ],
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#all"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#all"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#all"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#all"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#all"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#all"
+        }
+      },
+      "from": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "to": [
+        16.0,
+        16.0,
+        16.0
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#core"
+        },
+        "east": {
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#core"
+        },
+        "north": {
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#core"
+        },
+        "south": {
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#core"
+        },
+        "up": {
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#core"
+        },
+        "west": {
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          },
+          "texture": "#core"
+        }
+      },
+      "from": [
+        -0.2,
+        -0.2,
+        -0.2
+      ],
+      "to": [
+        16.2,
+        16.2,
+        16.2
+      ]
+    }
+  ],
   "loader": "fusion:model",
+  "render_type": "minecraft:cutout",
   "textures": {
     "all": "nucrete:block/example_glow_core_full",
+    "core": "nucrete:block/example_glow_core_core",
     "particle": "nucrete:block/example_glow_core"
   }
 }

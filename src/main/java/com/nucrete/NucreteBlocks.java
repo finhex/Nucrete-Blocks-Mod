@@ -1,6 +1,6 @@
 package com.nucrete;
 
-import com.nucrete.block.DirectionalBlock;
+import com.nucrete.block.FacingBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -51,7 +51,7 @@ public final class NucreteBlocks {
     /** Variants whose textures connect (Fusion {@code connecting} / {@code full}). */
     public static final Set<String> CTM = Set.of(
             "darkpanel", "darkpanel2", "darkstripes", "lightpanel", "lightpanel2", "lightstripe",
-            "example_connecting", "example_glow_core");
+            "example_connecting", "example_glow_core", "example_glow_panel");
     /** Variants using a 3x3 continuous (running-bond) sheet (Fusion {@code continuous}). */
     public static final Set<String> CONTINUOUS = Set.of("darktiles", "lighttiles", "example_bricks");
     /** Blocks with different top/side/bottom faces (vanilla {@code cube_bottom_top} model). */
@@ -65,7 +65,10 @@ public final class NucreteBlocks {
     /** Creative-only example blocks: shown in a separate tab, no recipes / not in the nucrete tag. */
     public static final Set<String> EXAMPLE_NAMES = Set.of(
             "example_connecting", "example_bricks", "example_machine",
-            "example_directional", "example_glow_core", "example_animated", "example_lamp");
+            "example_directional", "example_glow_core", "example_glow_panel",
+            "example_animated", "example_lamp");
+    /** Connecting blocks whose whole texture is emissive (vs. glow_core where only the core emits). */
+    public static final Set<String> EMISSIVE_CONNECTING = Set.of("example_glow_panel");
 
     /** Item tag holding all nucrete blocks — used as the stonecutter ingredient (the "chisel"). */
     public static final TagKey<Item> NUCRETE_ITEM =
@@ -94,6 +97,7 @@ public final class NucreteBlocks {
             Map.entry("example_machine", "[Example] Multi-side Machine"),
             Map.entry("example_directional", "[Example] Directional Block"),
             Map.entry("example_glow_core", "[Example] Glowing Blue Core"),
+            Map.entry("example_glow_panel", "[Example] Glowing Panel"),
             Map.entry("example_animated", "[Example] Animated Block"),
             Map.entry("example_lamp", "[Example] Animated Lamp"));
 
@@ -124,6 +128,7 @@ public final class NucreteBlocks {
     public static final DeferredBlock<Block> EXAMPLE_DIRECTIONAL = directional("example_directional", MapColor.METAL);
     // Emission is purely visual (Fusion emissive textures render full-bright); no world light added.
     public static final DeferredBlock<Block> EXAMPLE_GLOW_CORE   = rock("example_glow_core", MapColor.COLOR_BLUE);
+    public static final DeferredBlock<Block> EXAMPLE_GLOW_PANEL  = rock("example_glow_panel", MapColor.COLOR_LIGHT_BLUE);
     public static final DeferredBlock<Block> EXAMPLE_ANIMATED    = rock("example_animated", MapColor.COLOR_CYAN);
     public static final DeferredBlock<Block> EXAMPLE_LAMP        = rock("example_lamp", MapColor.COLOR_ORANGE);
 
@@ -172,8 +177,8 @@ public final class NucreteBlocks {
         return register(name, () -> new Block(props(color)));
     }
 
-    /** Block that faces the direction it was placed. */
+    /** Block that faces (all 6 directions) the way it was placed. */
     private static DeferredBlock<Block> directional(String name, MapColor color) {
-        return register(name, () -> new DirectionalBlock(props(color)));
+        return register(name, () -> new FacingBlock(props(color)));
     }
 }

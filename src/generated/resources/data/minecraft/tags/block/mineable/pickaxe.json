@@ -21,6 +21,7 @@
     "nucrete:example_machine",
     "nucrete:example_directional",
     "nucrete:example_glow_core",
+    "nucrete:example_glow_panel",
     "nucrete:example_animated",
     "nucrete:example_lamp"
   ]

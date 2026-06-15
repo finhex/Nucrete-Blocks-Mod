@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "nucrete:block/example_connecting"
-  }
+  "parent": "nucrete:block/example_connecting"
 }

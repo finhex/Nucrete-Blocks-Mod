@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "nucrete:block/example_bricks"
-  }
+  "parent": "nucrete:block/example_bricks"
 }

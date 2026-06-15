@@ -19,9 +19,8 @@ public class NucreteItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         NucreteBlocks.ALL.keySet().forEach(name -> {
-            if (NucreteBlocks.MULTISIDE.contains(name) || NucreteBlocks.LAMP.contains(name)
-                    || NucreteBlocks.DIRECTIONAL.contains(name)) {
-                // show the real 3D block model in the inventory
+            if (NucreteBlocks.EXAMPLE_NAMES.contains(name)) {
+                // hand item = the real in-world model (emissive / animated / connecting / 3D / directional)
                 getBuilder(name).parent(new ModelFile.UncheckedModelFile(modLoc("block/" + name)));
             } else {
                 withExistingParent(name, mcLoc("block/cube_all")).texture("all", modLoc("block/" + name));

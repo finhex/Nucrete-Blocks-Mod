@@ -30,8 +30,8 @@ public class NucreteBlockStateProvider extends BlockStateProvider {
                         modLoc("block/" + name + "_bottom"),
                         modLoc("block/" + name + "_top")));
             } else if (NucreteBlocks.DIRECTIONAL.contains(name)) {
-                // faces the placed direction (front/side/top), rotated by FACING
-                horizontalBlock(block, models().orientable(name,
+                // faces any of the 6 placed directions (front/side/top), rotated by FACING
+                directionalBlock(block, models().orientable(name,
                         modLoc("block/" + name + "_side"),
                         modLoc("block/" + name + "_front"),
                         modLoc("block/" + name + "_top")));

@@ -1,18 +1,29 @@
 {
   "variants": {
+    "facing=down": {
+      "model": "nucrete:block/example_directional",
+      "x": 180
+    },
     "facing=east": {
       "model": "nucrete:block/example_directional",
+      "x": 90,
       "y": 90
     },
     "facing=north": {
-      "model": "nucrete:block/example_directional"
+      "model": "nucrete:block/example_directional",
+      "x": 90
     },
     "facing=south": {
       "model": "nucrete:block/example_directional",
+      "x": 90,
       "y": 180
+    },
+    "facing=up": {
+      "model": "nucrete:block/example_directional"
     },
     "facing=west": {
       "model": "nucrete:block/example_directional",
+      "x": 90,
       "y": 270
     }
   }
