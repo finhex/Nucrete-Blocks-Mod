@@ -1,6 +1,7 @@
 {
   "fusion": {
     "type": "connecting",
+    "emissive": true,
     "layout": "full"
   }
 }

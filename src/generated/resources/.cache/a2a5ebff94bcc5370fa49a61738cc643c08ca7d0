@@ -1,4 +1,4 @@
-// 1.21.1	2026-06-15T20:20:32.331909209	Nucrete Fusion Models & Texture Metadata
+// 1.21.1	2026-06-15T20:33:01.66648066	Nucrete Fusion Models & Texture Metadata
 4b6ab1df3ce9d26e1a9df6542fcc640e45c1c50a assets/nucrete/models/block/darkpanel.json
 476a61c6936d29b10369e428f338cac1433aa8cf assets/nucrete/models/block/darkpanel2.json
 3526d99b4c3ca5acafaf41e6d228571d135d97f2 assets/nucrete/models/block/darkstripes.json
@@ -6,9 +6,10 @@ da3e0f3d471a933d2794049bae3d08f6ef0fafd5 assets/nucrete/models/block/darktiles.j
 c7ef01faea6af441c16cb39bc8598cc80508f122 assets/nucrete/models/block/example_animated.json
 d3d444f47eca7981b99cd0c74e8da984d5256faa assets/nucrete/models/block/example_bricks.json
 a9bf5227376286df6542bf1503606e71cf5b36bd assets/nucrete/models/block/example_connecting.json
-fb8666055ec5352900784a4e69a6f62550e86aaf assets/nucrete/models/block/example_glow_core.json
+a8dd0098222c126e61555d38aff133ba61f74614 assets/nucrete/models/block/example_glow_core.json
 cf339fc98f3b0b623cfd5c289386715f295428fe assets/nucrete/models/block/example_glow_panel.json
 fd3f98102e10054ee1b76ec211059645d3580b03 assets/nucrete/models/block/example_lamp.json
+faeb40fac19439da9188f55eba059246d52580bd assets/nucrete/models/block/example_lamp2.json
 f582a9305c3381cc4d4c51f01a27c2eab453553e assets/nucrete/models/block/lightpanel.json
 808ca988dc3d8ed610b661bcb93be221f9ea8917 assets/nucrete/models/block/lightpanel2.json
 6ef8d343cc05852487ffddea0544f2f9a059e585 assets/nucrete/models/block/lightstripe.json
@@ -20,8 +21,9 @@ f582a9305c3381cc4d4c51f01a27c2eab453553e assets/nucrete/models/block/lightpanel.
 825421a25839e0b268171c32473dafed35e66ef0 assets/nucrete/textures/block/example_animated.png.mcmeta
 58b512ea2400cdc7f936b4ab0d87b48ca7d641d0 assets/nucrete/textures/block/example_bricks_continuous.png.mcmeta
 7f083fdda08b0897dcd7e7df337925d0f7a9022b assets/nucrete/textures/block/example_connecting_full.png.mcmeta
-7f083fdda08b0897dcd7e7df337925d0f7a9022b assets/nucrete/textures/block/example_glow_core_full.png.mcmeta
+5cb275d3b64ebe69282f2d8866f1ef64774a9f81 assets/nucrete/textures/block/example_glow_core_full.png.mcmeta
 5cb275d3b64ebe69282f2d8866f1ef64774a9f81 assets/nucrete/textures/block/example_glow_panel_full.png.mcmeta
+825421a25839e0b268171c32473dafed35e66ef0 assets/nucrete/textures/block/example_lamp2_side.png.mcmeta
 825421a25839e0b268171c32473dafed35e66ef0 assets/nucrete/textures/block/example_lamp_side.png.mcmeta
 7f083fdda08b0897dcd7e7df337925d0f7a9022b assets/nucrete/textures/block/lightpanel2_full.png.mcmeta
 7f083fdda08b0897dcd7e7df337925d0f7a9022b assets/nucrete/textures/block/lightpanel_full.png.mcmeta

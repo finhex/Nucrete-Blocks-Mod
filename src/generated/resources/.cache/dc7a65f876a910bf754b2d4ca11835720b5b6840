@@ -1,4 +1,4 @@
-// 1.21.1	2026-06-15T20:20:32.329712125	Item Models: nucrete
+// 1.21.1	2026-06-15T20:33:01.661333549	Item Models: nucrete
 29de35caaa2ce4b24ee723639dcde74f39b18295 assets/nucrete/models/item/darkbreezeblock.json
 35daa72105d1763ad0c39d53689490c73f81b4ad assets/nucrete/models/item/darkpanel.json
 def35f3fd7bd0df6ab42fc7fcfbc0abd8d2d2468 assets/nucrete/models/item/darkpanel2.json
@@ -14,6 +14,7 @@ d9293dca7434e44d15f58f760ff2852900afb042 assets/nucrete/models/item/example_dire
 4a1f4cf0303f647b45695b8764a374fc16477ffb assets/nucrete/models/item/example_glow_core.json
 cacf9e7c07c6dc4033c059f45c7eb5422cad016b assets/nucrete/models/item/example_glow_panel.json
 e9ec30103f0b7778d8990274b4bb4bf4f3e1ad84 assets/nucrete/models/item/example_lamp.json
+844f3d35acce4cea24426fa85a5519fc17a14bd5 assets/nucrete/models/item/example_lamp2.json
 769545ef327c5b13f259d2172c9565c74032ddcb assets/nucrete/models/item/example_machine.json
 104bc596ef50eaa230df10cc7086ab8284bf9d02 assets/nucrete/models/item/lightbreezeblocks.json
 327d36f63e846e4fa652c98b9692fa0885169fb9 assets/nucrete/models/item/lightpanel.json

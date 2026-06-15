@@ -32,6 +32,7 @@ public class FacingBlock extends DirectionalBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getNearestLookingDirection());
+        // front faces toward the player (opposite of look), like a furnace/observer
+        return defaultBlockState().setValue(FACING, context.getNearestLookingDirection().getOpposite());
     }
 }

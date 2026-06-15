@@ -60,15 +60,15 @@ public final class NucreteBlocks {
     public static final Set<String> DIRECTIONAL = Set.of("example_directional");
     /** Blocks with a vanilla-animated all-faces texture. */
     public static final Set<String> ANIMATED = Set.of("example_animated");
-    /** Animated-side lamp with a separate top texture; emits light. */
-    public static final Set<String> LAMP = Set.of("example_lamp");
+    /** Animated-side lamps with a separate top texture (emissive). */
+    public static final Set<String> LAMP = Set.of("example_lamp", "example_lamp2");
     /** Creative-only example blocks: shown in a separate tab, no recipes / not in the nucrete tag. */
     public static final Set<String> EXAMPLE_NAMES = Set.of(
             "example_connecting", "example_bricks", "example_machine",
             "example_directional", "example_glow_core", "example_glow_panel",
-            "example_animated", "example_lamp");
-    /** Connecting blocks whose whole texture is emissive (vs. glow_core where only the core emits). */
-    public static final Set<String> EMISSIVE_CONNECTING = Set.of("example_glow_panel");
+            "example_animated", "example_lamp", "example_lamp2");
+    /** Connecting blocks rendered emissive. Non-glowing parts are near-black so only the bright bits glow. */
+    public static final Set<String> EMISSIVE_CONNECTING = Set.of("example_glow_panel", "example_glow_core");
 
     /** Item tag holding all nucrete blocks — used as the stonecutter ingredient (the "chisel"). */
     public static final TagKey<Item> NUCRETE_ITEM =
@@ -99,7 +99,8 @@ public final class NucreteBlocks {
             Map.entry("example_glow_core", "[Example] Glowing Blue Core"),
             Map.entry("example_glow_panel", "[Example] Glowing Panel"),
             Map.entry("example_animated", "[Example] Animated Block"),
-            Map.entry("example_lamp", "[Example] Animated Lamp"));
+            Map.entry("example_lamp", "[Example] Animated Lamp"),
+            Map.entry("example_lamp2", "[Example] Water Lamp"));
 
     // Dark variants (Chisel meta 0-7)
     public static final DeferredBlock<Block> DARK_BREEZEBLOCK = rock("darkbreezeblock", MapColor.COLOR_GRAY);
@@ -131,6 +132,7 @@ public final class NucreteBlocks {
     public static final DeferredBlock<Block> EXAMPLE_GLOW_PANEL  = rock("example_glow_panel", MapColor.COLOR_LIGHT_BLUE);
     public static final DeferredBlock<Block> EXAMPLE_ANIMATED    = rock("example_animated", MapColor.COLOR_CYAN);
     public static final DeferredBlock<Block> EXAMPLE_LAMP        = rock("example_lamp", MapColor.COLOR_ORANGE);
+    public static final DeferredBlock<Block> EXAMPLE_LAMP2       = rock("example_lamp2", MapColor.COLOR_LIGHT_BLUE);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register(
             "nucrete",

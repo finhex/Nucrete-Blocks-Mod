@@ -24,8 +24,6 @@ import java.util.concurrent.CompletableFuture;
  * continuous, ...). It can be combined with vanilla {@code animation} metadata.
  */
 public class NucreteFusionModelProvider implements DataProvider {
-    private static final String GLOW_CORE = "example_glow_core";
-
     private final PackOutput.PathProvider modelPath;
     private final Path assetsRoot;
 
@@ -39,15 +37,10 @@ public class NucreteFusionModelProvider implements DataProvider {
         List<CompletableFuture<?>> tasks = new ArrayList<>();
 
         // connecting blocks (panels, caution-tape, glow panel, glow core).
+        // Emissive ones render full-bright; their non-glowing pixels are near-black so only
+        // the bright parts (blue core / blue field) visibly glow.
         for (String name : NucreteBlocks.CTM) {
-            if (name.equals(GLOW_CORE)) {
-                // dark connecting base + emissive blue-core overlay (only the core glows)
-                tasks.add(DataProvider.saveStable(cache, glowCoreModel(), modelPath.json(blockModel(name))));
-                tasks.add(DataProvider.saveStable(cache, connectingMeta(false), mcmeta(name + "_full")));
-                continue;
-            }
             tasks.add(DataProvider.saveStable(cache, connectingModel(name), modelPath.json(blockModel(name))));
-            // glow panel: whole texture emissive; normal panels: not emissive
             tasks.add(DataProvider.saveStable(cache,
                     connectingMeta(NucreteBlocks.EMISSIVE_CONNECTING.contains(name)), mcmeta(name + "_full")));
         }
@@ -87,58 +80,6 @@ public class NucreteFusionModelProvider implements DataProvider {
 
     private static JsonObject baseModel(String name, String allTexture) {
         return fusionModel("base", allTexture, name);
-    }
-
-    /** Dark connecting base + a slightly-inflated emissive blue-core overlay (cutout). */
-    private static JsonObject glowCoreModel() {
-        JsonObject model = new JsonObject();
-        model.addProperty("loader", "fusion:model");
-        model.addProperty("type", "connecting");
-        model.addProperty("render_type", "minecraft:cutout");
-        JsonObject textures = new JsonObject();
-        textures.addProperty("all", "nucrete:block/example_glow_core_full");
-        textures.addProperty("core", "nucrete:block/example_glow_core_core");
-        textures.addProperty("particle", "nucrete:block/example_glow_core");
-        model.add("textures", textures);
-        JsonObject same = new JsonObject();
-        same.addProperty("type", "is_same_block");
-        JsonArray conns = new JsonArray();
-        conns.add(same);
-        model.add("connections", conns);
-        JsonArray elements = new JsonArray();
-        elements.add(cube(0, 0, 0, 16, 16, 16, "#all", false, true));               // connecting dark base
-        elements.add(cube(-0.2, -0.2, -0.2, 16.2, 16.2, 16.2, "#core", true, false)); // emissive core overlay
-        model.add("elements", elements);
-        return model;
-    }
-
-    /** A full cube element with one texture on all faces; optionally emissive / culled. */
-    private static JsonObject cube(double x0, double y0, double z0, double x1, double y1, double z1,
-                                   String texture, boolean emissive, boolean cull) {
-        JsonObject el = new JsonObject();
-        el.add("from", arr(x0, y0, z0));
-        el.add("to", arr(x1, y1, z1));
-        JsonObject faces = new JsonObject();
-        for (String dir : new String[]{"north", "east", "south", "west", "up", "down"}) {
-            JsonObject face = new JsonObject();
-            face.addProperty("texture", texture);
-            if (cull) face.addProperty("cullface", dir);
-            if (emissive) {
-                JsonObject nd = new JsonObject();
-                nd.addProperty("block_light", 15);
-                nd.addProperty("sky_light", 15);
-                face.add("neoforge_data", nd);
-            }
-            faces.add(dir, face);
-        }
-        el.add("faces", faces);
-        return el;
-    }
-
-    private static JsonArray arr(double... values) {
-        JsonArray a = new JsonArray();
-        for (double v : values) a.add(v);
-        return a;
     }
 
     private static JsonObject lampModel(String name) {
