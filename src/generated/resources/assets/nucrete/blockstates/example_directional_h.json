@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "nucrete:block/example_directional_h",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "nucrete:block/example_directional_h"
+    },
+    "facing=south": {
+      "model": "nucrete:block/example_directional_h",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "nucrete:block/example_directional_h",
+      "y": 270
+    }
+  }
+}

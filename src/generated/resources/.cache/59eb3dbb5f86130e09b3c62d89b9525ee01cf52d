@@ -1,4 +1,4 @@
-// 1.21.1	2026-06-15T20:33:01.66810225	Loot Tables
+// 1.21.1	2026-06-15T20:50:36.684339831	Loot Tables
 cbaa7773db9befb085b0bb3e99960a2403a85831 data/nucrete/loot_table/blocks/darkbreezeblock.json
 cd09b6dcfef239615e230b6733b1509baca2ab5e data/nucrete/loot_table/blocks/darkpanel.json
 da98ae7e0718061cf6800a12b62551543887c507 data/nucrete/loot_table/blocks/darkpanel2.json
@@ -11,11 +11,16 @@ b08104740430fa96f62c650229705abb5b57c106 data/nucrete/loot_table/blocks/darkstri
 487f590b139ed861abd7a61fe91a2dbcfacd08e7 data/nucrete/loot_table/blocks/example_bricks.json
 952ccd78cdabafd3b255328fee802d633cf782f2 data/nucrete/loot_table/blocks/example_connecting.json
 45986069e31c7e01dfd8c9bd6c302353c9f5133d data/nucrete/loot_table/blocks/example_directional.json
+33b4290086ed9391fbe5c68d51bd3e0acc5a23ef data/nucrete/loot_table/blocks/example_directional_h.json
+a1c17e586c10d43a2aaf335382eaab4fb0b72201 data/nucrete/loot_table/blocks/example_embers.json
 b541414795f5bf042034e89f390e6dd76744d7a1 data/nucrete/loot_table/blocks/example_glow_core.json
 89d0a56a096b554f45984fc886ee508007481ab9 data/nucrete/loot_table/blocks/example_glow_panel.json
+635b68253f330096ec2c4fa043a7328d54f0c915 data/nucrete/loot_table/blocks/example_glow_red.json
 4ec69cc5173060d8eb0665e7b58a5df0b432851c data/nucrete/loot_table/blocks/example_lamp.json
 80e86515c3fc4dd4a3abd2464240a47fedc2bf3d data/nucrete/loot_table/blocks/example_lamp2.json
 3f958cba836864e8136e22ae4f5b56afe3541a33 data/nucrete/loot_table/blocks/example_machine.json
+3f383031e6688aa1321cfcb9819d2dab7c867ec1 data/nucrete/loot_table/blocks/example_redbricks.json
+005d770e43aa93d079c7cd0effe0baec743499ed data/nucrete/loot_table/blocks/example_redvein.json
 1b96f8ecf848fd1c0776cb6cfc21b77573f1b865 data/nucrete/loot_table/blocks/lightbreezeblocks.json
 765f36961ffb2ae53835fded3704f6f3f31c8345 data/nucrete/loot_table/blocks/lightpanel.json
 3b10414acae736f51e7bc6e1ea54ebb7daca58fc data/nucrete/loot_table/blocks/lightpanel2.json

@@ -47,7 +47,16 @@ public class NucreteFusionModelProvider implements DataProvider {
         // continuous (running-bond) blocks
         for (String name : NucreteBlocks.CONTINUOUS) {
             tasks.add(DataProvider.saveStable(cache, baseModel(name, name + "_continuous"), modelPath.json(blockModel(name))));
-            tasks.add(DataProvider.saveStable(cache, continuousMeta(), mcmeta(name + "_continuous")));
+            tasks.add(DataProvider.saveStable(cache,
+                    NucreteBlocks.ANIMATED_CONTINUOUS.contains(name) ? continuousAnimMeta() : continuousMeta(),
+                    mcmeta(name + "_continuous")));
+        }
+        // base + glow-overlay blocks (some parts glow; vanilla two-layer model, neoforge_data emissive)
+        for (String name : NucreteBlocks.OVERLAY) {
+            tasks.add(DataProvider.saveStable(cache, overlayModel(name), modelPath.json(blockModel(name))));
+            if (NucreteBlocks.OVERLAY_ANIMATED.contains(name)) {
+                tasks.add(DataProvider.saveStable(cache, vanillaAnimMeta(), mcmeta(name + "_glow")));
+            }
         }
         // fully-emissive animated blocks (whole block glows + animates)
         for (String name : NucreteBlocks.ANIMATED) {
@@ -80,6 +89,52 @@ public class NucreteFusionModelProvider implements DataProvider {
 
     private static JsonObject baseModel(String name, String allTexture) {
         return fusionModel("base", allTexture, name);
+    }
+
+    /** Vanilla model: static base on all faces + a slightly-inflated emissive glow overlay (cutout). */
+    private static JsonObject overlayModel(String name) {
+        JsonObject model = new JsonObject();
+        model.addProperty("parent", "minecraft:block/block");
+        model.addProperty("render_type", "minecraft:cutout");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("all", "nucrete:block/" + name);
+        textures.addProperty("glow", "nucrete:block/" + name + "_glow");
+        textures.addProperty("particle", "nucrete:block/" + name);
+        model.add("textures", textures);
+        JsonArray elements = new JsonArray();
+        elements.add(cube(0, 0, 0, 16, 16, 16, "#all", false, true));               // static base
+        elements.add(cube(-0.1, -0.1, -0.1, 16.1, 16.1, 16.1, "#glow", true, false)); // emissive glow overlay
+        model.add("elements", elements);
+        return model;
+    }
+
+    /** A full cube element with one texture on all faces; optionally emissive (neoforge_data) / culled. */
+    private static JsonObject cube(double x0, double y0, double z0, double x1, double y1, double z1,
+                                   String texture, boolean emissive, boolean cull) {
+        JsonObject el = new JsonObject();
+        el.add("from", arr(x0, y0, z0));
+        el.add("to", arr(x1, y1, z1));
+        JsonObject faces = new JsonObject();
+        for (String dir : new String[]{"north", "east", "south", "west", "up", "down"}) {
+            JsonObject face = new JsonObject();
+            face.addProperty("texture", texture);
+            if (cull) face.addProperty("cullface", dir);
+            if (emissive) {
+                JsonObject nd = new JsonObject();
+                nd.addProperty("block_light", 15);
+                nd.addProperty("sky_light", 15);
+                face.add("neoforge_data", nd);
+            }
+            faces.add(dir, face);
+        }
+        el.add("faces", faces);
+        return el;
+    }
+
+    private static JsonArray arr(double... values) {
+        JsonArray a = new JsonArray();
+        for (double v : values) a.add(v);
+        return a;
     }
 
     private static JsonObject lampModel(String name) {
@@ -123,6 +178,24 @@ public class NucreteFusionModelProvider implements DataProvider {
         fusion.addProperty("rows", 3);
         fusion.addProperty("columns", 3);
         return wrap(fusion);
+    }
+
+    /** Continuous + vanilla animation (a 48x48 sheet is square, so it can be frame-animated). */
+    private static JsonObject continuousAnimMeta() {
+        JsonObject root = continuousMeta();
+        JsonObject animation = new JsonObject();
+        animation.addProperty("frametime", 2);
+        root.add("animation", animation);
+        return root;
+    }
+
+    /** Plain vanilla animation only (for glow-overlay layers). */
+    private static JsonObject vanillaAnimMeta() {
+        JsonObject animation = new JsonObject();
+        animation.addProperty("frametime", 3);
+        JsonObject root = new JsonObject();
+        root.add("animation", animation);
+        return root;
     }
 
     /** Fusion base + emissive (full-bright) combined with vanilla animation. */

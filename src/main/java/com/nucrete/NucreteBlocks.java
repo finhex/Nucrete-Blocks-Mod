@@ -1,6 +1,7 @@
 package com.nucrete;
 
 import com.nucrete.block.FacingBlock;
+import com.nucrete.block.HorizontalFacingBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -51,9 +52,18 @@ public final class NucreteBlocks {
     /** Variants whose textures connect (Fusion {@code connecting} / {@code full}). */
     public static final Set<String> CTM = Set.of(
             "darkpanel", "darkpanel2", "darkstripes", "lightpanel", "lightpanel2", "lightstripe",
-            "example_connecting", "example_glow_core", "example_glow_panel");
+            "example_connecting", "example_glow_core", "example_glow_panel", "example_redvein");
     /** Variants using a 3x3 continuous (running-bond) sheet (Fusion {@code continuous}). */
-    public static final Set<String> CONTINUOUS = Set.of("darktiles", "lighttiles", "example_bricks");
+    public static final Set<String> CONTINUOUS = Set.of(
+            "darktiles", "lighttiles", "example_bricks", "example_redbricks");
+    /** Continuous blocks whose sheet is also vanilla-animated. */
+    public static final Set<String> ANIMATED_CONTINUOUS = Set.of("example_redbricks");
+    /** Blocks rendered as a static base + a glow overlay layer (some parts glow, vanilla model). */
+    public static final Set<String> OVERLAY = Set.of("example_embers", "example_glow_red");
+    /** Overlay blocks whose glow layer is animated. */
+    public static final Set<String> OVERLAY_ANIMATED = Set.of("example_embers");
+    /** Horizontal-only (4-side) directional blocks. */
+    public static final Set<String> DIRECTIONAL_H = Set.of("example_directional_h");
     /** Blocks with different top/side/bottom faces (vanilla {@code cube_bottom_top} model). */
     public static final Set<String> MULTISIDE = Set.of("example_machine");
     /** Blocks that face the direction they're placed ({@link DirectionalBlock}). */
@@ -65,10 +75,12 @@ public final class NucreteBlocks {
     /** Creative-only example blocks: shown in a separate tab, no recipes / not in the nucrete tag. */
     public static final Set<String> EXAMPLE_NAMES = Set.of(
             "example_connecting", "example_bricks", "example_machine",
-            "example_directional", "example_glow_core", "example_glow_panel",
-            "example_animated", "example_lamp", "example_lamp2");
+            "example_directional", "example_directional_h", "example_glow_core", "example_glow_panel",
+            "example_animated", "example_lamp", "example_lamp2",
+            "example_embers", "example_glow_red", "example_redvein", "example_redbricks");
     /** Connecting blocks rendered emissive. Non-glowing parts are near-black so only the bright bits glow. */
-    public static final Set<String> EMISSIVE_CONNECTING = Set.of("example_glow_panel", "example_glow_core");
+    public static final Set<String> EMISSIVE_CONNECTING =
+            Set.of("example_glow_panel", "example_glow_core", "example_redvein");
 
     /** Item tag holding all nucrete blocks — used as the stonecutter ingredient (the "chisel"). */
     public static final TagKey<Item> NUCRETE_ITEM =
@@ -100,7 +112,12 @@ public final class NucreteBlocks {
             Map.entry("example_glow_panel", "[Example] Glowing Panel"),
             Map.entry("example_animated", "[Example] Animated Block"),
             Map.entry("example_lamp", "[Example] Animated Lamp"),
-            Map.entry("example_lamp2", "[Example] Water Lamp"));
+            Map.entry("example_lamp2", "[Example] Water Lamp"),
+            Map.entry("example_directional_h", "[Example] Directional Block (sides)"),
+            Map.entry("example_embers", "[Example] Embers (animated glow)"),
+            Map.entry("example_glow_red", "[Example] Glowing Red"),
+            Map.entry("example_redvein", "[Example] Red Veins (connected glow)"),
+            Map.entry("example_redbricks", "[Example] Red Bricks (scrolling)"));
 
     // Dark variants (Chisel meta 0-7)
     public static final DeferredBlock<Block> DARK_BREEZEBLOCK = rock("darkbreezeblock", MapColor.COLOR_GRAY);
@@ -133,6 +150,11 @@ public final class NucreteBlocks {
     public static final DeferredBlock<Block> EXAMPLE_ANIMATED    = rock("example_animated", MapColor.COLOR_CYAN);
     public static final DeferredBlock<Block> EXAMPLE_LAMP        = rock("example_lamp", MapColor.COLOR_ORANGE);
     public static final DeferredBlock<Block> EXAMPLE_LAMP2       = rock("example_lamp2", MapColor.COLOR_LIGHT_BLUE);
+    public static final DeferredBlock<Block> EXAMPLE_DIRECTIONAL_H = directionalH("example_directional_h", MapColor.METAL);
+    public static final DeferredBlock<Block> EXAMPLE_EMBERS      = rock("example_embers", MapColor.COLOR_RED);
+    public static final DeferredBlock<Block> EXAMPLE_GLOW_RED    = rock("example_glow_red", MapColor.COLOR_RED);
+    public static final DeferredBlock<Block> EXAMPLE_REDVEIN     = rock("example_redvein", MapColor.COLOR_RED);
+    public static final DeferredBlock<Block> EXAMPLE_REDBRICKS   = rock("example_redbricks", MapColor.COLOR_RED);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register(
             "nucrete",
@@ -182,5 +204,10 @@ public final class NucreteBlocks {
     /** Block that faces (all 6 directions) the way it was placed. */
     private static DeferredBlock<Block> directional(String name, MapColor color) {
         return register(name, () -> new FacingBlock(props(color)));
+    }
+
+    /** Block that faces only horizontally (4 sides). */
+    private static DeferredBlock<Block> directionalH(String name, MapColor color) {
+        return register(name, () -> new HorizontalFacingBlock(props(color)));
     }
 }

@@ -24,6 +24,11 @@
     "nucrete:example_glow_panel",
     "nucrete:example_animated",
     "nucrete:example_lamp",
-    "nucrete:example_lamp2"
+    "nucrete:example_lamp2",
+    "nucrete:example_directional_h",
+    "nucrete:example_embers",
+    "nucrete:example_glow_red",
+    "nucrete:example_redvein",
+    "nucrete:example_redbricks"
   ]
 }

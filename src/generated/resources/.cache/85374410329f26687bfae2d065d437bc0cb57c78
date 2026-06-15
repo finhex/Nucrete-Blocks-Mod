@@ -1,4 +1,4 @@
-// 1.21.1	2026-06-15T20:33:01.6700709	Block States: nucrete
+// 1.21.1	2026-06-15T20:50:36.687026481	Block States: nucrete
 0e29c47efbe3b6cc737e69c756af633739413f1c assets/nucrete/blockstates/darkbreezeblock.json
 5652df368be07affb3e9d08433f579f59000753f assets/nucrete/blockstates/darkpanel.json
 393e95f84f04a0019badb4cc4f657d261a598e24 assets/nucrete/blockstates/darkpanel2.json
@@ -11,11 +11,16 @@ a6ecac755ce58974e0d4e20a1325adce601dcec8 assets/nucrete/blockstates/example_anim
 86aa7ea0bda3072ab68a492b9cd3a59df713c812 assets/nucrete/blockstates/example_bricks.json
 7b1f7538f97ffcb3882f3bdae7e92fba6f7c06ef assets/nucrete/blockstates/example_connecting.json
 2f4b78a47de101996f2fd7bb5c22875c921233bb assets/nucrete/blockstates/example_directional.json
+337b0c6505e1a7c3c71494d5641f23738e0533ca assets/nucrete/blockstates/example_directional_h.json
+d489931e907743ac4fefc52e22bd09dc635c3efe assets/nucrete/blockstates/example_embers.json
 8eacbb629e6cbd2564f6976f162aaed9ceae816c assets/nucrete/blockstates/example_glow_core.json
 4be720c9e0b2ada6248c681e778cabcc7661ea00 assets/nucrete/blockstates/example_glow_panel.json
+d9f0c7bb7f896c324c34a0f971bbd3168ca5dacf assets/nucrete/blockstates/example_glow_red.json
 37517e8fa7b76fedd65b563cb843e313de941143 assets/nucrete/blockstates/example_lamp.json
 89cca565e4fba2f86847b6c6a098801e1e2ba7dc assets/nucrete/blockstates/example_lamp2.json
 0dff62b84eccd0265b1eca7aedf1d68598004566 assets/nucrete/blockstates/example_machine.json
+c5a1ea2c681ca9fae5a214df2dd32f181df3787d assets/nucrete/blockstates/example_redbricks.json
+a90064bc26942d250b80ae8b4e8fa3905aa5ad95 assets/nucrete/blockstates/example_redvein.json
 2c43611d519298889abd6e7d74211624a03243b7 assets/nucrete/blockstates/lightbreezeblocks.json
 e00d52d8eaa132114e112f1b34d1a9363ba293e3 assets/nucrete/blockstates/lightpanel.json
 490dc445afdadd34c3d958451f2924161cf08b57 assets/nucrete/blockstates/lightpanel2.json
@@ -29,6 +34,7 @@ afc32039d0c5c5915a1b144be59d92dd994b90cb assets/nucrete/models/block/darksmooth.
 d94320dc074736c025f3bcec8e1c633684527d37 assets/nucrete/models/block/darkstamped.json
 ce882b24da5e81869298dc5a47520fe01bf800d6 assets/nucrete/models/block/darkstrip.json
 cb5f5be1db13c625a94c9e4af45116ec91b5be0e assets/nucrete/models/block/example_directional.json
+cb5f5be1db13c625a94c9e4af45116ec91b5be0e assets/nucrete/models/block/example_directional_h.json
 2b3bc06d860d9d602884ca228c36120356f50fa6 assets/nucrete/models/block/example_machine.json
 104bc596ef50eaa230df10cc7086ab8284bf9d02 assets/nucrete/models/block/lightbreezeblocks.json
 59a866004c25e69160d49e68d7427503381ac3ec assets/nucrete/models/block/lightsmooth.json

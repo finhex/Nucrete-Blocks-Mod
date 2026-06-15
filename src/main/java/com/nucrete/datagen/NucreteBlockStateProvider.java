@@ -21,9 +21,16 @@ public class NucreteBlockStateProvider extends BlockStateProvider {
         NucreteBlocks.ALL.forEach((name, holder) -> {
             var block = holder.get();
             if (NucreteBlocks.CTM.contains(name) || NucreteBlocks.CONTINUOUS.contains(name)
-                    || NucreteBlocks.ANIMATED.contains(name) || NucreteBlocks.LAMP.contains(name)) {
-                // Fusion model — emitted by NucreteFusionModelProvider, so reference it unchecked.
+                    || NucreteBlocks.ANIMATED.contains(name) || NucreteBlocks.LAMP.contains(name)
+                    || NucreteBlocks.OVERLAY.contains(name)) {
+                // custom model — emitted by NucreteFusionModelProvider, so reference it unchecked.
                 simpleBlock(block, new ModelFile.UncheckedModelFile(modLoc("block/" + name)));
+            } else if (NucreteBlocks.DIRECTIONAL_H.contains(name)) {
+                // horizontal-only (4-side) directional; reuses the directional textures
+                horizontalBlock(block, models().orientable(name,
+                        modLoc("block/example_directional_side"),
+                        modLoc("block/example_directional_front"),
+                        modLoc("block/example_directional_top")));
             } else if (NucreteBlocks.MULTISIDE.contains(name)) {
                 simpleBlock(block, models().cubeBottomTop(name,
                         modLoc("block/" + name + "_side"),
