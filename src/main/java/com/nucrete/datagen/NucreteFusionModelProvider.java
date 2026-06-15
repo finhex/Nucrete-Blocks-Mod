@@ -102,8 +102,8 @@ public class NucreteFusionModelProvider implements DataProvider {
         textures.addProperty("particle", "nucrete:block/" + name);
         model.add("textures", textures);
         JsonArray elements = new JsonArray();
-        elements.add(cube(0, 0, 0, 16, 16, 16, "#all", false, true));               // static base
-        elements.add(cube(-0.1, -0.1, -0.1, 16.1, 16.1, 16.1, "#glow", true, false)); // emissive glow overlay
+        elements.add(cube(0, 0, 0, 16, 16, 16, "#all", false, true));    // static base (normal lit)
+        elements.add(cube(0, 0, 0, 16, 16, 16, "#glow", true, false));   // emissive glow overlay (same cube, no overhang)
         model.add("elements", elements);
         return model;
     }

@@ -1,4 +1,4 @@
-// 1.21.1	2026-06-15T20:50:36.680421877	Item Models: nucrete
+// 1.21.1	2026-06-15T21:10:06.980119111	Item Models: nucrete
 29de35caaa2ce4b24ee723639dcde74f39b18295 assets/nucrete/models/item/darkbreezeblock.json
 35daa72105d1763ad0c39d53689490c73f81b4ad assets/nucrete/models/item/darkpanel.json
 def35f3fd7bd0df6ab42fc7fcfbc0abd8d2d2468 assets/nucrete/models/item/darkpanel2.json
@@ -19,8 +19,10 @@ cacf9e7c07c6dc4033c059f45c7eb5422cad016b assets/nucrete/models/item/example_glow
 e9ec30103f0b7778d8990274b4bb4bf4f3e1ad84 assets/nucrete/models/item/example_lamp.json
 844f3d35acce4cea24426fa85a5519fc17a14bd5 assets/nucrete/models/item/example_lamp2.json
 769545ef327c5b13f259d2172c9565c74032ddcb assets/nucrete/models/item/example_machine.json
+7fc580b758a4dbb1471f44c018fa0b308d8448a0 assets/nucrete/models/item/example_rainbow_lines.json
 1aa17aa8945e6e283a954f8778fa871a40baa991 assets/nucrete/models/item/example_redbricks.json
 2a685a4c3097d8a579997798cc2c0b67379f619d assets/nucrete/models/item/example_redvein.json
+3a4ac289e1a64d963d9856c8ac31e778a97edf80 assets/nucrete/models/item/example_white_lines.json
 104bc596ef50eaa230df10cc7086ab8284bf9d02 assets/nucrete/models/item/lightbreezeblocks.json
 327d36f63e846e4fa652c98b9692fa0885169fb9 assets/nucrete/models/item/lightpanel.json
 b32afc38dcf2c09d36874cc6c6a509b40fd0ba65 assets/nucrete/models/item/lightpanel2.json

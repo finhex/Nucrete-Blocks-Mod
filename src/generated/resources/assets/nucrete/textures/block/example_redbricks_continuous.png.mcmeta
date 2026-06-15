@@ -1,7 +1,4 @@
 {
-  "animation": {
-    "frametime": 2
-  },
   "fusion": {
     "type": "continuous",
     "columns": 3,

@@ -29,6 +29,8 @@
     "nucrete:example_embers",
     "nucrete:example_glow_red",
     "nucrete:example_redvein",
-    "nucrete:example_redbricks"
+    "nucrete:example_redbricks",
+    "nucrete:example_white_lines",
+    "nucrete:example_rainbow_lines"
   ]
 }

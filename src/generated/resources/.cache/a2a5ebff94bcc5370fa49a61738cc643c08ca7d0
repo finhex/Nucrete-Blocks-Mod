@@ -1,4 +1,4 @@
-// 1.21.1	2026-06-15T20:50:36.68332602	Nucrete Fusion Models & Texture Metadata
+// 1.21.1	2026-06-15T21:10:06.983392044	Nucrete Fusion Models & Texture Metadata
 4b6ab1df3ce9d26e1a9df6542fcc640e45c1c50a assets/nucrete/models/block/darkpanel.json
 476a61c6936d29b10369e428f338cac1433aa8cf assets/nucrete/models/block/darkpanel2.json
 3526d99b4c3ca5acafaf41e6d228571d135d97f2 assets/nucrete/models/block/darkstripes.json
@@ -6,14 +6,16 @@ da3e0f3d471a933d2794049bae3d08f6ef0fafd5 assets/nucrete/models/block/darktiles.j
 c7ef01faea6af441c16cb39bc8598cc80508f122 assets/nucrete/models/block/example_animated.json
 d3d444f47eca7981b99cd0c74e8da984d5256faa assets/nucrete/models/block/example_bricks.json
 a9bf5227376286df6542bf1503606e71cf5b36bd assets/nucrete/models/block/example_connecting.json
-3c3b4d23f4a68c82e737b0532a06813252b93387 assets/nucrete/models/block/example_embers.json
+7f8fd3b9e61702bca1f41b41ea96563a711dcfb2 assets/nucrete/models/block/example_embers.json
 a8dd0098222c126e61555d38aff133ba61f74614 assets/nucrete/models/block/example_glow_core.json
 cf339fc98f3b0b623cfd5c289386715f295428fe assets/nucrete/models/block/example_glow_panel.json
-3f0bff4d0e06500f66575406c06c5dc6eba03cc8 assets/nucrete/models/block/example_glow_red.json
+c26dd14f2eaf1a9f210226ef04c81815f8466c10 assets/nucrete/models/block/example_glow_red.json
 fd3f98102e10054ee1b76ec211059645d3580b03 assets/nucrete/models/block/example_lamp.json
 faeb40fac19439da9188f55eba059246d52580bd assets/nucrete/models/block/example_lamp2.json
+648c4865b67321f97f41ed2942d3ad722f54e327 assets/nucrete/models/block/example_rainbow_lines.json
 f97a64ee30bafb495b91afd697d361caf23cd525 assets/nucrete/models/block/example_redbricks.json
-e05821f10eff4727741357f2f5d36df3983ab23f assets/nucrete/models/block/example_redvein.json
+df6c948cb84c8b3b46d497d7923ddb391b5c9834 assets/nucrete/models/block/example_redvein.json
+4d24e3eff12f98175d303dc817f99f65f5676d84 assets/nucrete/models/block/example_white_lines.json
 f582a9305c3381cc4d4c51f01a27c2eab453553e assets/nucrete/models/block/lightpanel.json
 808ca988dc3d8ed610b661bcb93be221f9ea8917 assets/nucrete/models/block/lightpanel2.json
 6ef8d343cc05852487ffddea0544f2f9a059e585 assets/nucrete/models/block/lightstripe.json
@@ -30,8 +32,10 @@ f582a9305c3381cc4d4c51f01a27c2eab453553e assets/nucrete/models/block/lightpanel.
 5cb275d3b64ebe69282f2d8866f1ef64774a9f81 assets/nucrete/textures/block/example_glow_panel_full.png.mcmeta
 825421a25839e0b268171c32473dafed35e66ef0 assets/nucrete/textures/block/example_lamp2_side.png.mcmeta
 825421a25839e0b268171c32473dafed35e66ef0 assets/nucrete/textures/block/example_lamp_side.png.mcmeta
-b38da0df2677eac3a8ec7f55c7fd96d773d4a50e assets/nucrete/textures/block/example_redbricks_continuous.png.mcmeta
-5cb275d3b64ebe69282f2d8866f1ef64774a9f81 assets/nucrete/textures/block/example_redvein_full.png.mcmeta
+825421a25839e0b268171c32473dafed35e66ef0 assets/nucrete/textures/block/example_rainbow_lines.png.mcmeta
+58b512ea2400cdc7f936b4ab0d87b48ca7d641d0 assets/nucrete/textures/block/example_redbricks_continuous.png.mcmeta
+05d4c019443c5e4d90812492ef706d0958ddfb20 assets/nucrete/textures/block/example_redvein_glow.png.mcmeta
+825421a25839e0b268171c32473dafed35e66ef0 assets/nucrete/textures/block/example_white_lines.png.mcmeta
 7f083fdda08b0897dcd7e7df337925d0f7a9022b assets/nucrete/textures/block/lightpanel2_full.png.mcmeta
 7f083fdda08b0897dcd7e7df337925d0f7a9022b assets/nucrete/textures/block/lightpanel_full.png.mcmeta
 7f083fdda08b0897dcd7e7df337925d0f7a9022b assets/nucrete/textures/block/lightstripe_full.png.mcmeta
