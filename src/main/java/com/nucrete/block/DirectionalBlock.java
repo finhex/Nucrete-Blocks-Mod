@@ -32,7 +32,7 @@ public class DirectionalBlock extends HorizontalDirectionalBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        // face the player: front toward where they're looking from
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        // front points the way you're aiming when you place it (away from you)
+        return defaultBlockState().setValue(FACING, context.getHorizontalDirection());
     }
 }
