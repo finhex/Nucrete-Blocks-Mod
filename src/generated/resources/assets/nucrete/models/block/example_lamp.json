@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "nucrete:block/example_lamp_top",
+    "side": "nucrete:block/example_lamp_side",
+    "top": "nucrete:block/example_lamp_top"
+  }
+}

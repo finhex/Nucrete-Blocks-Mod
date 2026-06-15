@@ -19,7 +19,8 @@ public class NucreteItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         NucreteBlocks.ALL.keySet().forEach(name -> {
-            if (NucreteBlocks.MULTISIDE.contains(name)) {
+            if (NucreteBlocks.MULTISIDE.contains(name) || NucreteBlocks.LAMP.contains(name)
+                    || NucreteBlocks.DIRECTIONAL.contains(name)) {
                 // show the real 3D block model in the inventory
                 getBuilder(name).parent(new ModelFile.UncheckedModelFile(modLoc("block/" + name)));
             } else {

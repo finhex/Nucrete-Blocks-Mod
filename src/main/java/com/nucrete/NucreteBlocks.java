@@ -1,5 +1,6 @@
 package com.nucrete;
 
+import com.nucrete.block.DirectionalBlock;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -23,6 +24,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Supplier;
 
 /**
  * Registry for all nucrete blocks.
@@ -49,14 +51,21 @@ public final class NucreteBlocks {
     /** Variants whose textures connect (Fusion {@code connecting} / {@code full}). */
     public static final Set<String> CTM = Set.of(
             "darkpanel", "darkpanel2", "darkstripes", "lightpanel", "lightpanel2", "lightstripe",
-            "example_connecting");
+            "example_connecting", "example_glow_core");
     /** Variants using a 3x3 continuous (running-bond) sheet (Fusion {@code continuous}). */
     public static final Set<String> CONTINUOUS = Set.of("darktiles", "lighttiles", "example_bricks");
     /** Blocks with different top/side/bottom faces (vanilla {@code cube_bottom_top} model). */
     public static final Set<String> MULTISIDE = Set.of("example_machine");
+    /** Blocks that face the direction they're placed ({@link DirectionalBlock}). */
+    public static final Set<String> DIRECTIONAL = Set.of("example_directional");
+    /** Blocks with a vanilla-animated all-faces texture. */
+    public static final Set<String> ANIMATED = Set.of("example_animated");
+    /** Animated-side lamp with a separate top texture; emits light. */
+    public static final Set<String> LAMP = Set.of("example_lamp");
     /** Creative-only example blocks: shown in a separate tab, no recipes / not in the nucrete tag. */
-    public static final Set<String> EXAMPLE_NAMES =
-            Set.of("example_connecting", "example_bricks", "example_machine");
+    public static final Set<String> EXAMPLE_NAMES = Set.of(
+            "example_connecting", "example_bricks", "example_machine",
+            "example_directional", "example_glow_core", "example_animated", "example_lamp");
 
     /** Item tag holding all nucrete blocks — used as the stonecutter ingredient (the "chisel"). */
     public static final TagKey<Item> NUCRETE_ITEM =
@@ -82,7 +91,11 @@ public final class NucreteBlocks {
             Map.entry("lighttiles", "Light Concrete Tiles"),
             Map.entry("example_connecting", "[Example] Connecting Panel"),
             Map.entry("example_bricks", "[Example] Continuous Bricks"),
-            Map.entry("example_machine", "[Example] Multi-side Machine"));
+            Map.entry("example_machine", "[Example] Multi-side Machine"),
+            Map.entry("example_directional", "[Example] Directional Block"),
+            Map.entry("example_glow_core", "[Example] Glowing Blue Core"),
+            Map.entry("example_animated", "[Example] Animated Block"),
+            Map.entry("example_lamp", "[Example] Animated Lamp"));
 
     // Dark variants (Chisel meta 0-7)
     public static final DeferredBlock<Block> DARK_BREEZEBLOCK = rock("darkbreezeblock", MapColor.COLOR_GRAY);
@@ -108,6 +121,10 @@ public final class NucreteBlocks {
     public static final DeferredBlock<Block> EXAMPLE_CONNECTING = rock("example_connecting", MapColor.COLOR_BLUE);
     public static final DeferredBlock<Block> EXAMPLE_BRICKS     = rock("example_bricks", MapColor.COLOR_RED);
     public static final DeferredBlock<Block> EXAMPLE_MACHINE    = rock("example_machine", MapColor.METAL);
+    public static final DeferredBlock<Block> EXAMPLE_DIRECTIONAL = directional("example_directional", MapColor.METAL);
+    public static final DeferredBlock<Block> EXAMPLE_GLOW_CORE   = glow("example_glow_core", MapColor.COLOR_BLUE, 12);
+    public static final DeferredBlock<Block> EXAMPLE_ANIMATED    = glow("example_animated", MapColor.COLOR_CYAN, 7);
+    public static final DeferredBlock<Block> EXAMPLE_LAMP        = glow("example_lamp", MapColor.COLOR_ORANGE, 15);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register(
             "nucrete",
@@ -132,17 +149,35 @@ public final class NucreteBlocks {
 
     private NucreteBlocks() {}
 
-    /** Registers a stone-like nucrete block + its block item, in order. */
-    private static DeferredBlock<Block> rock(String name, MapColor color) {
-        DeferredBlock<Block> block = BLOCKS.register(name, () -> new Block(
-                BlockBehaviour.Properties.of()
-                        .mapColor(color)
-                        .strength(5.0F, 6.0F)          // hardness 5.0 (Chisel), blast resistance 6.0 (== Chisel's 10)
-                        .requiresCorrectToolForDrops() // needs a pickaxe, like stone
-                        .sound(SoundType.STONE)));
+    /** Shared stone-like properties: hardness 5.0 / blast resistance 6.0 (== Chisel), pickaxe, stone sounds. */
+    private static BlockBehaviour.Properties props(MapColor color) {
+        return BlockBehaviour.Properties.of()
+                .mapColor(color)
+                .strength(5.0F, 6.0F)
+                .requiresCorrectToolForDrops()
+                .sound(SoundType.STONE);
+    }
+
+    /** Registers a block + its simple block item, in order. */
+    private static DeferredBlock<Block> register(String name, Supplier<Block> supplier) {
+        DeferredBlock<Block> block = BLOCKS.register(name, supplier);
         DeferredItem<BlockItem> item = ITEMS.registerSimpleBlockItem(name, block);
         ALL.put(name, block);
         ITEM_LIST.add(item);
         return block;
+    }
+
+    private static DeferredBlock<Block> rock(String name, MapColor color) {
+        return register(name, () -> new Block(props(color)));
+    }
+
+    /** Light-emitting block (lightLevel = {@code light}). */
+    private static DeferredBlock<Block> glow(String name, MapColor color, int light) {
+        return register(name, () -> new Block(props(color).lightLevel(s -> light)));
+    }
+
+    /** Block that faces the direction it was placed. */
+    private static DeferredBlock<Block> directional(String name, MapColor color) {
+        return register(name, () -> new DirectionalBlock(props(color)));
     }
 }

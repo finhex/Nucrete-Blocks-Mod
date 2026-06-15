@@ -41,6 +41,13 @@ public class NucreteFusionModelProvider implements DataProvider {
             tasks.add(DataProvider.saveStable(cache, baseModel(name), modelPath.json(blockModel(name))));
             tasks.add(DataProvider.saveStable(cache, continuousMeta(), mcmeta(name + "_continuous")));
         }
+        // vanilla animation metadata for animated textures
+        for (String name : NucreteBlocks.ANIMATED) {
+            tasks.add(DataProvider.saveStable(cache, animationMeta(), mcmeta(name)));
+        }
+        for (String name : NucreteBlocks.LAMP) {
+            tasks.add(DataProvider.saveStable(cache, animationMeta(), mcmeta(name + "_side")));
+        }
         return CompletableFuture.allOf(tasks.toArray(CompletableFuture[]::new));
     }
 
@@ -88,6 +95,14 @@ public class NucreteFusionModelProvider implements DataProvider {
         fusion.addProperty("type", "connecting");
         fusion.addProperty("layout", "full");
         return wrap(fusion);
+    }
+
+    private static JsonObject animationMeta() {
+        JsonObject animation = new JsonObject();
+        animation.addProperty("frametime", 4);
+        JsonObject root = new JsonObject();
+        root.add("animation", animation);   // vanilla animation, not under "fusion"
+        return root;
     }
 
     private static JsonObject continuousMeta() {

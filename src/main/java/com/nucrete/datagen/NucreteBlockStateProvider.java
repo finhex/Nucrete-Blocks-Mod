@@ -28,8 +28,20 @@ public class NucreteBlockStateProvider extends BlockStateProvider {
                         modLoc("block/" + name + "_side"),
                         modLoc("block/" + name + "_bottom"),
                         modLoc("block/" + name + "_top")));
+            } else if (NucreteBlocks.LAMP.contains(name)) {
+                // animated sides + a separate top/bottom cover texture
+                simpleBlock(block, models().cubeBottomTop(name,
+                        modLoc("block/" + name + "_side"),
+                        modLoc("block/" + name + "_top"),
+                        modLoc("block/" + name + "_top")));
+            } else if (NucreteBlocks.DIRECTIONAL.contains(name)) {
+                // faces the placed direction (front/side/top), rotated by FACING
+                horizontalBlock(block, models().orientable(name,
+                        modLoc("block/" + name + "_side"),
+                        modLoc("block/" + name + "_front"),
+                        modLoc("block/" + name + "_top")));
             } else {
-                simpleBlock(block, cubeAll(block)); // generates models/block/<name>.json (cube_all)
+                simpleBlock(block, cubeAll(block)); // plain or animated cube_all
             }
         });
     }

@@ -18,6 +18,10 @@
     "nucrete:lighttiles",
     "nucrete:example_connecting",
     "nucrete:example_bricks",
-    "nucrete:example_machine"
+    "nucrete:example_machine",
+    "nucrete:example_directional",
+    "nucrete:example_glow_core",
+    "nucrete:example_animated",
+    "nucrete:example_lamp"
   ]
 }

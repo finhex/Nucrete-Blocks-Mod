@@ -1,4 +1,4 @@
-// 1.21.1	2026-06-15T16:14:08.746201545	Block States: nucrete
+// 1.21.1	2026-06-15T16:36:19.35800091	Block States: nucrete
 0e29c47efbe3b6cc737e69c756af633739413f1c assets/nucrete/blockstates/darkbreezeblock.json
 5652df368be07affb3e9d08433f579f59000753f assets/nucrete/blockstates/darkpanel.json
 393e95f84f04a0019badb4cc4f657d261a598e24 assets/nucrete/blockstates/darkpanel2.json
@@ -7,8 +7,12 @@
 f67d784ebc8d5ea513bcaf735f347502defff36e assets/nucrete/blockstates/darkstrip.json
 5de4c741b5a1ea1bca6d0b009dd1d4d1ab565b3d assets/nucrete/blockstates/darkstripes.json
 2a035e60d70c966fc129e80390aa6a12c4d21fb4 assets/nucrete/blockstates/darktiles.json
+a6ecac755ce58974e0d4e20a1325adce601dcec8 assets/nucrete/blockstates/example_animated.json
 86aa7ea0bda3072ab68a492b9cd3a59df713c812 assets/nucrete/blockstates/example_bricks.json
 7b1f7538f97ffcb3882f3bdae7e92fba6f7c06ef assets/nucrete/blockstates/example_connecting.json
+99a64bb1e53e46d5dd76c587dee79991eef10514 assets/nucrete/blockstates/example_directional.json
+8eacbb629e6cbd2564f6976f162aaed9ceae816c assets/nucrete/blockstates/example_glow_core.json
+37517e8fa7b76fedd65b563cb843e313de941143 assets/nucrete/blockstates/example_lamp.json
 0dff62b84eccd0265b1eca7aedf1d68598004566 assets/nucrete/blockstates/example_machine.json
 2c43611d519298889abd6e7d74211624a03243b7 assets/nucrete/blockstates/lightbreezeblocks.json
 e00d52d8eaa132114e112f1b34d1a9363ba293e3 assets/nucrete/blockstates/lightpanel.json
@@ -22,6 +26,9 @@ f2c5f617b8e94780efa7e5cf01aaac76227327d6 assets/nucrete/blockstates/lightstamped
 afc32039d0c5c5915a1b144be59d92dd994b90cb assets/nucrete/models/block/darksmooth.json
 d94320dc074736c025f3bcec8e1c633684527d37 assets/nucrete/models/block/darkstamped.json
 ce882b24da5e81869298dc5a47520fe01bf800d6 assets/nucrete/models/block/darkstrip.json
+0858daa1dadd492d3dce00b4a789347cd189fcf2 assets/nucrete/models/block/example_animated.json
+cb5f5be1db13c625a94c9e4af45116ec91b5be0e assets/nucrete/models/block/example_directional.json
+9b90150c92ad9d661ebf58583f02aec197c1448f assets/nucrete/models/block/example_lamp.json
 2b3bc06d860d9d602884ca228c36120356f50fa6 assets/nucrete/models/block/example_machine.json
 104bc596ef50eaa230df10cc7086ab8284bf9d02 assets/nucrete/models/block/lightbreezeblocks.json
 59a866004c25e69160d49e68d7427503381ac3ec assets/nucrete/models/block/lightsmooth.json
