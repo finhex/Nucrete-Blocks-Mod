@@ -1,0 +1,11 @@
+{
+  "animation": {
+    "frametime": 2
+  },
+  "fusion": {
+    "type": "continuous",
+    "columns": 3,
+    "emissive": true,
+    "rows": 3
+  }
+}

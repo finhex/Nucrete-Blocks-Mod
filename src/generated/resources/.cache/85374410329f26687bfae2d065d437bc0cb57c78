@@ -1,4 +1,4 @@
-// 1.21.1	2026-06-15T21:34:20.462637391	Block States: nucrete
+// 1.21.1	2026-06-16T08:46:44.915659739	Block States: nucrete
 0e29c47efbe3b6cc737e69c756af633739413f1c assets/nucrete/blockstates/darkbreezeblock.json
 5652df368be07affb3e9d08433f579f59000753f assets/nucrete/blockstates/darkpanel.json
 393e95f84f04a0019badb4cc4f657d261a598e24 assets/nucrete/blockstates/darkpanel2.json
@@ -12,6 +12,7 @@ a6ecac755ce58974e0d4e20a1325adce601dcec8 assets/nucrete/blockstates/example_anim
 7b1f7538f97ffcb3882f3bdae7e92fba6f7c06ef assets/nucrete/blockstates/example_connecting.json
 2f4b78a47de101996f2fd7bb5c22875c921233bb assets/nucrete/blockstates/example_directional.json
 337b0c6505e1a7c3c71494d5641f23738e0533ca assets/nucrete/blockstates/example_directional_h.json
+a63a60f30eb19447fd50897eb5ef5a7fe4259989 assets/nucrete/blockstates/example_dots.json
 d489931e907743ac4fefc52e22bd09dc635c3efe assets/nucrete/blockstates/example_embers.json
 8eacbb629e6cbd2564f6976f162aaed9ceae816c assets/nucrete/blockstates/example_glow_core.json
 4becba1cf90d1524fcfe891b993dab3eeeefd6b3 assets/nucrete/blockstates/example_glow_core_anim.json

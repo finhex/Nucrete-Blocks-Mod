@@ -57,9 +57,9 @@ public final class NucreteBlocks {
     public static final Set<String> SIMPLE_ANIMATED = Set.of("example_glow_core_anim");
     /** Variants using a 3x3 continuous (running-bond) sheet (Fusion {@code continuous}). */
     public static final Set<String> CONTINUOUS = Set.of(
-            "darktiles", "lighttiles", "example_bricks", "example_redbricks");
-    /** Continuous blocks whose sheet is also vanilla-animated. */
-    public static final Set<String> ANIMATED_CONTINUOUS = Set.of();
+            "darktiles", "lighttiles", "example_bricks", "example_redbricks", "example_dots");
+    /** Continuous blocks whose sheet is also vanilla-animated (+ emissive). */
+    public static final Set<String> ANIMATED_CONTINUOUS = Set.of("example_dots");
     /** Blocks rendered as a static base + a glow overlay layer (only the overlay glows; base is normal). */
     public static final Set<String> OVERLAY = Set.of(
             "example_embers", "example_glow_red", "example_redvein");
@@ -83,7 +83,7 @@ public final class NucreteBlocks {
             "example_directional", "example_directional_h", "example_glow_core", "example_glow_panel",
             "example_animated", "example_lamp", "example_lamp2",
             "example_embers", "example_glow_red", "example_redvein", "example_redbricks",
-            "example_white_lines", "example_rainbow_lines", "example_glow_core_anim");
+            "example_white_lines", "example_rainbow_lines", "example_glow_core_anim", "example_dots");
     /** Connecting blocks rendered emissive. Non-glowing parts are near-black so only the bright bits glow. */
     public static final Set<String> EMISSIVE_CONNECTING =
             Set.of("example_glow_panel", "example_glow_core");
@@ -126,7 +126,8 @@ public final class NucreteBlocks {
             Map.entry("example_redbricks", "[Example] Red Bricks"),
             Map.entry("example_white_lines", "[Example] White Lines"),
             Map.entry("example_rainbow_lines", "[Example] Rainbow Lines"),
-            Map.entry("example_glow_core_anim", "[Example] Glowing Core (animated)"));
+            Map.entry("example_glow_core_anim", "[Example] Glowing Core (animated)"),
+            Map.entry("example_dots", "[Example] Twinkling Dots"));
 
     // Dark variants (Chisel meta 0-7)
     public static final DeferredBlock<Block> DARK_BREEZEBLOCK = rock("darkbreezeblock", MapColor.COLOR_GRAY);
@@ -167,6 +168,7 @@ public final class NucreteBlocks {
     public static final DeferredBlock<Block> EXAMPLE_WHITE_LINES  = rock("example_white_lines", MapColor.SNOW);
     public static final DeferredBlock<Block> EXAMPLE_RAINBOW_LINES = rock("example_rainbow_lines", MapColor.COLOR_PURPLE);
     public static final DeferredBlock<Block> EXAMPLE_GLOW_CORE_ANIM = rock("example_glow_core_anim", MapColor.COLOR_BLUE);
+    public static final DeferredBlock<Block> EXAMPLE_DOTS         = rock("example_dots", MapColor.COLOR_BLACK);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register(
             "nucrete",

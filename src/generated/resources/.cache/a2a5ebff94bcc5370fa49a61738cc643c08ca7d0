@@ -1,4 +1,4 @@
-// 1.21.1	2026-06-15T21:44:05.532721365	Nucrete Fusion Models & Texture Metadata
+// 1.21.1	2026-06-16T08:46:44.913211805	Nucrete Fusion Models & Texture Metadata
 4b6ab1df3ce9d26e1a9df6542fcc640e45c1c50a assets/nucrete/models/block/darkpanel.json
 476a61c6936d29b10369e428f338cac1433aa8cf assets/nucrete/models/block/darkpanel2.json
 3526d99b4c3ca5acafaf41e6d228571d135d97f2 assets/nucrete/models/block/darkstripes.json
@@ -6,6 +6,7 @@ da3e0f3d471a933d2794049bae3d08f6ef0fafd5 assets/nucrete/models/block/darktiles.j
 c7ef01faea6af441c16cb39bc8598cc80508f122 assets/nucrete/models/block/example_animated.json
 d3d444f47eca7981b99cd0c74e8da984d5256faa assets/nucrete/models/block/example_bricks.json
 a9bf5227376286df6542bf1503606e71cf5b36bd assets/nucrete/models/block/example_connecting.json
+53c4669f6d0e6c88bd481ecca7d2ee7bbc027828 assets/nucrete/models/block/example_dots.json
 7f8fd3b9e61702bca1f41b41ea96563a711dcfb2 assets/nucrete/models/block/example_embers.json
 a8dd0098222c126e61555d38aff133ba61f74614 assets/nucrete/models/block/example_glow_core.json
 21c5abce7b18a1ee30cc22ba06ffbf732c0de9bb assets/nucrete/models/block/example_glow_core_anim.json
@@ -28,6 +29,7 @@ f582a9305c3381cc4d4c51f01a27c2eab453553e assets/nucrete/models/block/lightpanel.
 825421a25839e0b268171c32473dafed35e66ef0 assets/nucrete/textures/block/example_animated.png.mcmeta
 58b512ea2400cdc7f936b4ab0d87b48ca7d641d0 assets/nucrete/textures/block/example_bricks_continuous.png.mcmeta
 7f083fdda08b0897dcd7e7df337925d0f7a9022b assets/nucrete/textures/block/example_connecting_full.png.mcmeta
+a9765073e9a806a8ff4dbb9cc21652755facd813 assets/nucrete/textures/block/example_dots_continuous.png.mcmeta
 05d4c019443c5e4d90812492ef706d0958ddfb20 assets/nucrete/textures/block/example_embers_glow.png.mcmeta
 c480ee2d409d1dccb988297af473a7d79cd4ded3 assets/nucrete/textures/block/example_glow_core_anim_full.png.mcmeta
 5cb275d3b64ebe69282f2d8866f1ef64774a9f81 assets/nucrete/textures/block/example_glow_core_full.png.mcmeta

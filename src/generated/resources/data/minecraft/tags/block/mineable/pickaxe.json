@@ -32,6 +32,7 @@
     "nucrete:example_redbricks",
     "nucrete:example_white_lines",
     "nucrete:example_rainbow_lines",
-    "nucrete:example_glow_core_anim"
+    "nucrete:example_glow_core_anim",
+    "nucrete:example_dots"
   ]
 }

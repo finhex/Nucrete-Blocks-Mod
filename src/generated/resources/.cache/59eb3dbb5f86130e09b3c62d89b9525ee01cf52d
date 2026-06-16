@@ -1,4 +1,4 @@
-// 1.21.1	2026-06-15T21:34:20.461282375	Loot Tables
+// 1.21.1	2026-06-16T08:46:44.914479024	Loot Tables
 cbaa7773db9befb085b0bb3e99960a2403a85831 data/nucrete/loot_table/blocks/darkbreezeblock.json
 cd09b6dcfef239615e230b6733b1509baca2ab5e data/nucrete/loot_table/blocks/darkpanel.json
 da98ae7e0718061cf6800a12b62551543887c507 data/nucrete/loot_table/blocks/darkpanel2.json
@@ -12,6 +12,7 @@ b08104740430fa96f62c650229705abb5b57c106 data/nucrete/loot_table/blocks/darkstri
 952ccd78cdabafd3b255328fee802d633cf782f2 data/nucrete/loot_table/blocks/example_connecting.json
 45986069e31c7e01dfd8c9bd6c302353c9f5133d data/nucrete/loot_table/blocks/example_directional.json
 33b4290086ed9391fbe5c68d51bd3e0acc5a23ef data/nucrete/loot_table/blocks/example_directional_h.json
+041c2875547a21a62554f5e94ea01f60b013f4e6 data/nucrete/loot_table/blocks/example_dots.json
 a1c17e586c10d43a2aaf335382eaab4fb0b72201 data/nucrete/loot_table/blocks/example_embers.json
 b541414795f5bf042034e89f390e6dd76744d7a1 data/nucrete/loot_table/blocks/example_glow_core.json
 263b1850559f04b850e37d0101ad4052509be317 data/nucrete/loot_table/blocks/example_glow_core_anim.json

@@ -1,4 +1,4 @@
-// 1.21.1	2026-06-15T21:34:20.457627043	Item Models: nucrete
+// 1.21.1	2026-06-16T08:46:44.910963825	Item Models: nucrete
 29de35caaa2ce4b24ee723639dcde74f39b18295 assets/nucrete/models/item/darkbreezeblock.json
 35daa72105d1763ad0c39d53689490c73f81b4ad assets/nucrete/models/item/darkpanel.json
 def35f3fd7bd0df6ab42fc7fcfbc0abd8d2d2468 assets/nucrete/models/item/darkpanel2.json
@@ -12,6 +12,7 @@ f9d3f895b7d541a9ae0fdf5b2aabcb65f7a47bfa assets/nucrete/models/item/darktiles.js
 4ea971381e02c0d78258f4e71b21be28b0c8776c assets/nucrete/models/item/example_connecting.json
 d9293dca7434e44d15f58f760ff2852900afb042 assets/nucrete/models/item/example_directional.json
 823d261e5f5db3c93847057eb6cfa1181fa8b193 assets/nucrete/models/item/example_directional_h.json
+2528e4c797ffb34bce64b2ce6c20f85399c7de6f assets/nucrete/models/item/example_dots.json
 c858fb2127584fc0d0ade3ab2dfc728c2671f66f assets/nucrete/models/item/example_embers.json
 4a1f4cf0303f647b45695b8764a374fc16477ffb assets/nucrete/models/item/example_glow_core.json
 89ea3701e1de69b3a2a3d3afd2df361a14aed9f4 assets/nucrete/models/item/example_glow_core_anim.json

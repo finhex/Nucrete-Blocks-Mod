@@ -183,9 +183,10 @@ public class NucreteFusionModelProvider implements DataProvider {
         return wrap(fusion);
     }
 
-    /** Continuous + vanilla animation (a square sheet can be frame-animated). */
+    /** Continuous + emissive + vanilla animation (a square sheet can be frame-animated). */
     private static JsonObject continuousAnimMeta() {
         JsonObject root = continuousMeta(3);
+        root.getAsJsonObject("fusion").addProperty("emissive", true);   // dots glow; near-black bg stays dark
         JsonObject animation = new JsonObject();
         animation.addProperty("frametime", 2);
         root.add("animation", animation);
