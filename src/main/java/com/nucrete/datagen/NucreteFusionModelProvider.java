@@ -40,6 +40,13 @@ public class NucreteFusionModelProvider implements DataProvider {
         // Emissive ones render full-bright; their non-glowing pixels are near-black so only
         // the bright parts (blue core / blue field) visibly glow.
         for (String name : NucreteBlocks.CTM) {
+            if (NucreteBlocks.TWO_LAYER.contains(name)) {
+                // connecting yellow body (_full, normal) + connecting white line (_glowline_full, emissive)
+                tasks.add(DataProvider.saveStable(cache, glowLineConnectingModel(name), modelPath.json(blockModel(name))));
+                tasks.add(DataProvider.saveStable(cache, connectingMeta(false), mcmeta(name + "_full")));
+                tasks.add(DataProvider.saveStable(cache, connectingMeta(true), mcmeta(name + "_glowline_full")));
+                continue;
+            }
             tasks.add(DataProvider.saveStable(cache, connectingModel(name), modelPath.json(blockModel(name))));
             JsonObject meta = NucreteBlocks.SIMPLE_ANIMATED.contains(name)
                     ? simpleAnimMeta()                                            // connecting (simple) + emissive + animation
@@ -49,9 +56,9 @@ public class NucreteFusionModelProvider implements DataProvider {
         // continuous (running-bond) blocks
         for (String name : NucreteBlocks.CONTINUOUS) {
             tasks.add(DataProvider.saveStable(cache, baseModel(name, name + "_continuous"), modelPath.json(blockModel(name))));
-            int n = name.equals("example_redbricks") ? 6 : 3;   // bigger unit -> varies more left-to-right
+            int n = (name.equals("example_redbricks") || name.equals("example_dots")) ? 6 : 3;  // bigger unit -> less repetition
             tasks.add(DataProvider.saveStable(cache,
-                    NucreteBlocks.ANIMATED_CONTINUOUS.contains(name) ? continuousAnimMeta() : continuousMeta(n),
+                    NucreteBlocks.ANIMATED_CONTINUOUS.contains(name) ? continuousAnimMeta(n) : continuousMeta(n),
                     mcmeta(name + "_continuous")));
         }
         // base + glow-overlay blocks (some parts glow; vanilla two-layer model, neoforge_data emissive)
@@ -92,6 +99,36 @@ public class NucreteFusionModelProvider implements DataProvider {
 
     private static JsonObject baseModel(String name, String allTexture) {
         return fusionModel("base", allTexture, name);
+    }
+
+    /**
+     * Caution line whose white line glows, with BOTH layers connecting. A Fusion connecting
+     * model with two cube elements, each using its own connecting texture:
+     *   #base  the connecting yellow sheet (_full), normal-lit
+     *   #glow  a connecting white-line sheet (_glowline_full), emissive via its .mcmeta so only it glows
+     * Both share the same connection predicate, so the yellow body and the white line each
+     * stay seamless across adjacent blocks while the yellow stays normal and the line glows.
+     */
+    private static JsonObject glowLineConnectingModel(String name) {
+        JsonObject model = new JsonObject();
+        model.addProperty("loader", "fusion:model");
+        model.addProperty("type", "connecting");
+        model.addProperty("render_type", "minecraft:cutout");
+        JsonObject textures = new JsonObject();
+        textures.addProperty("base", "nucrete:block/" + name + "_full");
+        textures.addProperty("glow", "nucrete:block/" + name + "_glowline_full");
+        textures.addProperty("particle", "nucrete:block/" + name);
+        model.add("textures", textures);
+        JsonObject same = new JsonObject();
+        same.addProperty("type", "is_same_block");
+        JsonArray connections = new JsonArray();
+        connections.add(same);
+        model.add("connections", connections);
+        JsonArray elements = new JsonArray();
+        elements.add(cube(0, 0, 0, 16, 16, 16, "#base", false, true));    // connecting yellow body (normal lit)
+        elements.add(cube(0, 0, 0, 16, 16, 16, "#glow", false, false));   // connecting white line; emissive via .mcmeta
+        model.add("elements", elements);
+        return model;
     }
 
     /** Vanilla model: static base on all faces + a slightly-inflated emissive glow overlay (cutout). */
@@ -184,11 +221,11 @@ public class NucreteFusionModelProvider implements DataProvider {
     }
 
     /** Continuous + emissive + vanilla animation (a square sheet can be frame-animated). */
-    private static JsonObject continuousAnimMeta() {
-        JsonObject root = continuousMeta(3);
+    private static JsonObject continuousAnimMeta(int n) {
+        JsonObject root = continuousMeta(n);
         root.getAsJsonObject("fusion").addProperty("emissive", true);   // dots glow; near-black bg stays dark
         JsonObject animation = new JsonObject();
-        animation.addProperty("frametime", 2);
+        animation.addProperty("frametime", 5);                          // slower twinkle
         root.add("animation", animation);
         return root;
     }

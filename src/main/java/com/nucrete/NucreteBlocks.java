@@ -52,9 +52,17 @@ public final class NucreteBlocks {
     /** Variants whose textures connect (Fusion {@code connecting} / {@code full}). */
     public static final Set<String> CTM = Set.of(
             "darkpanel", "darkpanel2", "darkstripes", "lightpanel", "lightpanel2", "lightstripe",
-            "example_connecting", "example_glow_core", "example_glow_panel", "example_glow_core_anim");
+            "example_connecting", "example_glow_core", "example_glow_panel", "example_glow_core_anim",
+            "example_yellowtape", "example_yellowtape_glow",
+            "example_yellowtape_vertical", "example_yellowtape_vertical_glow",
+            "example_yellowtape_grid", "example_yellowtape_grid_glow",
+            "example_yellowtape_core", "example_yellowtape_core_glow");
     /** Connecting blocks using the SIMPLE (4x4, square) layout so they can ALSO be animated + emissive. */
     public static final Set<String> SIMPLE_ANIMATED = Set.of("example_glow_core_anim");
+    /** Connecting block = a connecting yellow body + a connecting emissive white overlay (only the white glows). */
+    public static final Set<String> TWO_LAYER = Set.of(
+            "example_yellowtape_glow", "example_yellowtape_vertical_glow",
+            "example_yellowtape_grid_glow", "example_yellowtape_core_glow");
     /** Variants using a 3x3 continuous (running-bond) sheet (Fusion {@code continuous}). */
     public static final Set<String> CONTINUOUS = Set.of(
             "darktiles", "lighttiles", "example_bricks", "example_redbricks", "example_dots");
@@ -83,7 +91,11 @@ public final class NucreteBlocks {
             "example_directional", "example_directional_h", "example_glow_core", "example_glow_panel",
             "example_animated", "example_lamp", "example_lamp2",
             "example_embers", "example_glow_red", "example_redvein", "example_redbricks",
-            "example_white_lines", "example_rainbow_lines", "example_glow_core_anim", "example_dots");
+            "example_white_lines", "example_rainbow_lines", "example_glow_core_anim", "example_dots",
+            "example_yellowtape", "example_yellowtape_glow",
+            "example_yellowtape_vertical", "example_yellowtape_vertical_glow",
+            "example_yellowtape_grid", "example_yellowtape_grid_glow",
+            "example_yellowtape_core", "example_yellowtape_core_glow");
     /** Connecting blocks rendered emissive. Non-glowing parts are near-black so only the bright bits glow. */
     public static final Set<String> EMISSIVE_CONNECTING =
             Set.of("example_glow_panel", "example_glow_core");
@@ -127,7 +139,15 @@ public final class NucreteBlocks {
             Map.entry("example_white_lines", "[Example] White Lines"),
             Map.entry("example_rainbow_lines", "[Example] Rainbow Lines"),
             Map.entry("example_glow_core_anim", "[Example] Glowing Core (animated)"),
-            Map.entry("example_dots", "[Example] Twinkling Dots"));
+            Map.entry("example_dots", "[Example] Twinkling Dots"),
+            Map.entry("example_yellowtape", "[Example] Caution Line (horizontal)"),
+            Map.entry("example_yellowtape_glow", "[Example] Caution Line (horizontal, glowing)"),
+            Map.entry("example_yellowtape_vertical", "[Example] Caution Line (vertical)"),
+            Map.entry("example_yellowtape_vertical_glow", "[Example] Caution Line (vertical, glowing)"),
+            Map.entry("example_yellowtape_grid", "[Example] Caution Grid"),
+            Map.entry("example_yellowtape_grid_glow", "[Example] Caution Grid (glowing seams)"),
+            Map.entry("example_yellowtape_core", "[Example] Caution Core (white square)"),
+            Map.entry("example_yellowtape_core_glow", "[Example] Caution Core (glowing square)"));
 
     // Dark variants (Chisel meta 0-7)
     public static final DeferredBlock<Block> DARK_BREEZEBLOCK = rock("darkbreezeblock", MapColor.COLOR_GRAY);
@@ -169,6 +189,14 @@ public final class NucreteBlocks {
     public static final DeferredBlock<Block> EXAMPLE_RAINBOW_LINES = rock("example_rainbow_lines", MapColor.COLOR_PURPLE);
     public static final DeferredBlock<Block> EXAMPLE_GLOW_CORE_ANIM = rock("example_glow_core_anim", MapColor.COLOR_BLUE);
     public static final DeferredBlock<Block> EXAMPLE_DOTS         = rock("example_dots", MapColor.COLOR_BLACK);
+    public static final DeferredBlock<Block> EXAMPLE_YELLOWTAPE   = rock("example_yellowtape", MapColor.COLOR_YELLOW);
+    public static final DeferredBlock<Block> EXAMPLE_YELLOWTAPE_GLOW = rock("example_yellowtape_glow", MapColor.COLOR_YELLOW);
+    public static final DeferredBlock<Block> EXAMPLE_YELLOWTAPE_VERTICAL = rock("example_yellowtape_vertical", MapColor.COLOR_YELLOW);
+    public static final DeferredBlock<Block> EXAMPLE_YELLOWTAPE_VERTICAL_GLOW = rock("example_yellowtape_vertical_glow", MapColor.COLOR_YELLOW);
+    public static final DeferredBlock<Block> EXAMPLE_YELLOWTAPE_GRID = rock("example_yellowtape_grid", MapColor.COLOR_YELLOW);
+    public static final DeferredBlock<Block> EXAMPLE_YELLOWTAPE_GRID_GLOW = rock("example_yellowtape_grid_glow", MapColor.COLOR_YELLOW);
+    public static final DeferredBlock<Block> EXAMPLE_YELLOWTAPE_CORE = rock("example_yellowtape_core", MapColor.COLOR_YELLOW);
+    public static final DeferredBlock<Block> EXAMPLE_YELLOWTAPE_CORE_GLOW = rock("example_yellowtape_core_glow", MapColor.COLOR_YELLOW);
 
     public static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = CREATIVE_TABS.register(
             "nucrete",

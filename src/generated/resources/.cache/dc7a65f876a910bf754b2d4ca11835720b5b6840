@@ -1,4 +1,4 @@
-// 1.21.1	2026-06-16T08:46:44.910963825	Item Models: nucrete
+// 1.21.1	2026-06-18T16:53:47.695707856	Item Models: nucrete
 29de35caaa2ce4b24ee723639dcde74f39b18295 assets/nucrete/models/item/darkbreezeblock.json
 35daa72105d1763ad0c39d53689490c73f81b4ad assets/nucrete/models/item/darkpanel.json
 def35f3fd7bd0df6ab42fc7fcfbc0abd8d2d2468 assets/nucrete/models/item/darkpanel2.json
@@ -25,6 +25,14 @@ e9ec30103f0b7778d8990274b4bb4bf4f3e1ad84 assets/nucrete/models/item/example_lamp
 1aa17aa8945e6e283a954f8778fa871a40baa991 assets/nucrete/models/item/example_redbricks.json
 2a685a4c3097d8a579997798cc2c0b67379f619d assets/nucrete/models/item/example_redvein.json
 3a4ac289e1a64d963d9856c8ac31e778a97edf80 assets/nucrete/models/item/example_white_lines.json
+fd92de601c266a8a008773c7ddbfc16549e840af assets/nucrete/models/item/example_yellowtape.json
+f9b0f99a4f222d2e61e73ebb9f0aafd3838a5a4e assets/nucrete/models/item/example_yellowtape_core.json
+0a3b221fe3f6d14fe05d9701efbe9146e0505388 assets/nucrete/models/item/example_yellowtape_core_glow.json
+58e169dbfffb4108cfd2865c083f604e53c5cee8 assets/nucrete/models/item/example_yellowtape_glow.json
+093a80a8453bbdccbc5f03277ee3a5d1f1f1cc67 assets/nucrete/models/item/example_yellowtape_grid.json
+6f9380576554a69cfca9fbd8c877d5732955d6bb assets/nucrete/models/item/example_yellowtape_grid_glow.json
+ae5715520ec879f3c44f4a984357de9583d6d42d assets/nucrete/models/item/example_yellowtape_vertical.json
+b9773f7f15f25771278bc82c6cc6a08ef1dee34b assets/nucrete/models/item/example_yellowtape_vertical_glow.json
 104bc596ef50eaa230df10cc7086ab8284bf9d02 assets/nucrete/models/item/lightbreezeblocks.json
 327d36f63e846e4fa652c98b9692fa0885169fb9 assets/nucrete/models/item/lightpanel.json
 b32afc38dcf2c09d36874cc6c6a509b40fd0ba65 assets/nucrete/models/item/lightpanel2.json

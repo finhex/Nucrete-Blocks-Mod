@@ -33,6 +33,14 @@
     "nucrete:example_white_lines",
     "nucrete:example_rainbow_lines",
     "nucrete:example_glow_core_anim",
-    "nucrete:example_dots"
+    "nucrete:example_dots",
+    "nucrete:example_yellowtape",
+    "nucrete:example_yellowtape_glow",
+    "nucrete:example_yellowtape_vertical",
+    "nucrete:example_yellowtape_vertical_glow",
+    "nucrete:example_yellowtape_grid",
+    "nucrete:example_yellowtape_grid_glow",
+    "nucrete:example_yellowtape_core",
+    "nucrete:example_yellowtape_core_glow"
   ]
 }

@@ -19,7 +19,11 @@ public class NucreteItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         NucreteBlocks.ALL.keySet().forEach(name -> {
-            if (NucreteBlocks.EXAMPLE_NAMES.contains(name)) {
+            if (name.startsWith("example_yellowtape")) {
+                // caution blocks: flat cube_all icon (the in-world Fusion connecting model
+                // renders wrong in hand/inventory). The icon texture shows the line/grid/core.
+                withExistingParent(name, mcLoc("block/cube_all")).texture("all", modLoc("block/" + name));
+            } else if (NucreteBlocks.EXAMPLE_NAMES.contains(name)) {
                 // hand item = the real in-world model (emissive / animated / connecting / 3D / directional)
                 getBuilder(name).parent(new ModelFile.UncheckedModelFile(modLoc("block/" + name)));
             } else {

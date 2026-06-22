@@ -48,10 +48,65 @@ _CORNER_OUTER = {"TL": ("top", "left"), "TR": ("top", "right"),
                  "BL": ("bottom", "left"), "BR": ("bottom", "right")}
 
 
-def _border_pixel(orig, color, factor):
+# When True, the border colour fades into the interior across its width (smooth transition)
+# instead of being a flat strip. t=1 at the outermost pixel, t->0 just inside the interior.
+GRADIENT = False
+# If set (RGBA), the dark border's gradient blends from THIS body colour instead of from whatever
+# pixel is underneath. Without it, a border drawn over the white line blends dark->white = grey;
+# with it the border is always a clean dark-yellow, and the white line stops cleanly at the border.
+BORDER_BASE = None
+# When True, skip the inner-corner "nub" accents (the little marks at concave corners).
+# Connected blocks then read as fully seamless instead of showing a dark cross/dots.
+NO_NUB = False
+# If set (RGBA tuple), paint a crisp line of this colour on the edges that TOUCH a neighbour
+# (the opposite of the air-facing border). Adjacent blocks then share a "seam", forming a
+# grid of these lines through a wall. SEAM_W is the per-block width (the seam is 2x as wide).
+SEAM_COLOR = None
+SEAM_W = 2
+# If set (RGBA), the centred motif (CORE_BAND) extends a bridge toward every neighbour-facing
+# edge so adjacent blocks' motifs MERGE (connecting core / line that joins on all sides). The
+# centred motif itself must be baked into the interior; this only adds the bridges.
+CORE_COLOR = None
+CORE_BAND = frozenset(range(5, 11))   # interior rows/cols the motif spans (6x6 square default)
+# width of the inner-corner nub (concave-corner accent); kept crisp & small
+NUB_W = 2
+
+
+def _core_bridge_rect(corner, edge):
+    """quarter-local (xs, ys) filling from the outer `edge` in to the centred CORE_BAND motif."""
+    band = sorted(CORE_BAND)
+    cols = [i for i in band if i < 8] if corner in ("TL", "BL") else [i - 8 for i in band if i >= 8]
+    rows = [i for i in band if i < 8] if corner in ("TL", "TR") else [i - 8 for i in band if i >= 8]
+    if edge == "top":
+        return cols, range(0, rows[0])
+    if edge == "bottom":
+        return cols, range(rows[-1] + 1, 8)
+    if edge == "left":
+        return range(0, cols[0]), rows
+    return range(cols[-1] + 1, 8), rows                      # right
+
+
+def _blend(orig, color, t):
+    return tuple(int(orig[i] * (1 - t) + color[i] * t) for i in range(4))
+
+
+def _depth_t(d, w):
+    """Blend amount for a border pixel d steps in from the edge (0 = outermost)."""
+    if not GRADIENT or w <= 1:
+        return 1.0
+    return (w - 1 - d) / (w - 1)
+
+
+def _border_pixel(orig, color, factor, t=1.0):
     if color is not None:
-        return color
-    return (int(orig[0] * factor), int(orig[1] * factor), int(orig[2] * factor), orig[3])
+        if t >= 1.0:
+            return color
+        if color[3] == 0:  # transparent border: HARD cut so the emissive glow layer stops cleanly
+            return color    # at the border (no tan/grey fade) and matches the non-glow version
+        base = BORDER_BASE if BORDER_BASE is not None else orig   # blend from the body, not from
+        return _blend(base, color, t)                            # the white seam (dark->white = tan)
+    f = 1 - (1 - factor) * t
+    return (int(orig[0] * f), int(orig[1] * f), int(orig[2] * f), orig[3])
 
 
 def _paint_edge(q, edge, w, color, factor):
@@ -60,7 +115,7 @@ def _paint_edge(q, edge, w, color, factor):
         for d in range(w):
             x, y = {"top": (i, d), "bottom": (i, 7 - d),
                     "left": (d, i), "right": (7 - d, i)}[edge]
-            px[x, y] = _border_pixel(px[x, y], color, factor)
+            px[x, y] = _border_pixel(px[x, y], color, factor, _depth_t(d, w))
 
 
 def _paint_nub(q, corner, w, color, factor):
@@ -69,15 +124,40 @@ def _paint_nub(q, corner, w, color, factor):
     oy = 0 if corner in ("TL", "TR") else 8 - w
     for dx in range(w):
         for dy in range(w):
-            px[ox + dx, oy + dy] = _border_pixel(px[ox + dx, oy + dy], color, factor)
+            # distance from the inner corner (toward the tile centre) drives the fade
+            d = min(dx, dy) if corner == "TL" else \
+                min(w - 1 - dx, dy) if corner == "TR" else \
+                min(dx, w - 1 - dy) if corner == "BL" else \
+                min(w - 1 - dx, w - 1 - dy)
+            px[ox + dx, oy + dy] = _border_pixel(px[ox + dx, oy + dy], color, factor, _depth_t(d, w))
+
+
+def _paint_seam(q, edge, w, color):
+    px = q.load()
+    for i in range(8):
+        for d in range(w):
+            x, y = {"top": (i, d), "bottom": (i, 7 - d),
+                    "left": (d, i), "right": (7 - d, i)}[edge]
+            px[x, y] = color
 
 
 def _quarter(interior, corner, edges, inner, w, color, factor):
     sx, sy = _CORNER_SRC[corner]
     q = interior.crop((sx, sy, sx + 8, sy + 8)).copy()
-    for e in edges:
-        _paint_edge(q, e, w, color, factor)
-    if inner:
+    connected = set(_CORNER_OUTER[corner]) - set(edges)   # neighbour-facing outer edges
+    if SEAM_COLOR is not None:
+        for e in connected:
+            _paint_seam(q, e, SEAM_W, SEAM_COLOR)
+    if CORE_COLOR is not None:
+        px = q.load()
+        for e in connected:
+            xs, ys = _core_bridge_rect(corner, e)
+            for x in xs:
+                for y in ys:
+                    px[x, y] = CORE_COLOR
+    for e in edges:                                        # air-edge border LAST: it caps the seam
+        _paint_edge(q, e, w, color, factor)               # (with BORDER_BASE -> clean dark-yellow)
+    if inner and not NO_NUB:
         _paint_nub(q, corner, w, color, factor)
     return q
 

@@ -137,6 +137,41 @@ def _fusion_uv(c: dict) -> tuple[int, int]:
 
 _KEYS = ["top", "right", "bottom", "left", "topLeft", "topRight", "bottomLeft", "bottomRight"]
 
+# --------------------------------------------------------------------------- #
+# Concave-corner borders: when both edges of a corner connect but the diagonal
+# does NOT (e.g. the centre of a + of blocks), draw the dark border at that corner
+# so a fully-surrounded block still shows its 4 corner borders. Placed here using
+# the exact per-tile connection state, so it only lands on the right corners.
+# --------------------------------------------------------------------------- #
+CORNER_COLOR = None        # RGBA of the border colour, or None to disable
+CORNER_BASE = None         # body colour to blend the gradient from (None = blend from pixel)
+CORNER_W = 4
+
+
+def _draw_corner(tile, cx, cy, sx, sy):
+    px = tile.load()
+    for dx in range(CORNER_W):
+        for dy in range(CORNER_W):
+            d = max(dx, dy)                                            # Chebyshev from the corner
+            t = 1.0 if CORNER_W <= 1 else (CORNER_W - 1 - d) / (CORNER_W - 1)
+            o = px[cx + sx * dx, cy + sy * dy]
+            base = CORNER_BASE if CORNER_BASE is not None else o
+            px[cx + sx * dx, cy + sy * dy] = tuple(
+                int(base[i] * (1 - t) + CORNER_COLOR[i] * t) for i in range(4))
+
+
+def _add_corners(tile, c):
+    if CORNER_COLOR is None:
+        return
+    if c["top"] and c["left"] and not c["topLeft"]:
+        _draw_corner(tile, 0, 0, 1, 1)
+    if c["top"] and c["right"] and not c["topRight"]:
+        _draw_corner(tile, 15, 0, -1, 1)
+    if c["bottom"] and c["left"] and not c["bottomLeft"]:
+        _draw_corner(tile, 0, 15, 1, -1)
+    if c["bottom"] and c["right"] and not c["bottomRight"]:
+        _draw_corner(tile, 15, 15, -1, -1)
+
 
 def convert(base_path: str, ctm_path: str, out_path: str) -> tuple[int, int]:
     """Convert a Chisel compact CTM (16x16 base + 32x32 ctm) to a Fusion full sheet (128x96).
@@ -157,6 +192,7 @@ def convert(base_path: str, ctm_path: str, out_path: str) -> tuple[int, int]:
         conn = {k: bool(mask & (1 << i)) for i, k in enumerate(_KEYS)}
         u, v = _fusion_uv(conn)
         tile = _assemble(base, ctm, conn)
+        _add_corners(tile, conn)
         if (u, v) in placed:
             if placed[(u, v)].tobytes() != tile.tobytes():
                 conflicts += 1

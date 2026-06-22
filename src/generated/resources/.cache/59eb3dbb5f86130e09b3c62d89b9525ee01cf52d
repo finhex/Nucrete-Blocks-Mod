@@ -1,4 +1,4 @@
-// 1.21.1	2026-06-16T08:46:44.914479024	Loot Tables
+// 1.21.1	2026-06-18T16:53:47.700995012	Loot Tables
 cbaa7773db9befb085b0bb3e99960a2403a85831 data/nucrete/loot_table/blocks/darkbreezeblock.json
 cd09b6dcfef239615e230b6733b1509baca2ab5e data/nucrete/loot_table/blocks/darkpanel.json
 da98ae7e0718061cf6800a12b62551543887c507 data/nucrete/loot_table/blocks/darkpanel2.json
@@ -25,6 +25,14 @@ b541414795f5bf042034e89f390e6dd76744d7a1 data/nucrete/loot_table/blocks/example_
 3f383031e6688aa1321cfcb9819d2dab7c867ec1 data/nucrete/loot_table/blocks/example_redbricks.json
 005d770e43aa93d079c7cd0effe0baec743499ed data/nucrete/loot_table/blocks/example_redvein.json
 743daeafdc1e511854a8a9ef553a1e789d602c19 data/nucrete/loot_table/blocks/example_white_lines.json
+8dda4133020a030099c5a40bf7a404d47f6ef471 data/nucrete/loot_table/blocks/example_yellowtape.json
+664a072e036eff3a5fdb43101d268de517473868 data/nucrete/loot_table/blocks/example_yellowtape_core.json
+3f8bab8d1aa82cb81096f622a4d587570d594833 data/nucrete/loot_table/blocks/example_yellowtape_core_glow.json
+c199a20bd52045951bf16d2c46d605cb43fc55f6 data/nucrete/loot_table/blocks/example_yellowtape_glow.json
+4e1bf2d241a23c1bf1d6e204df720975ddfa9956 data/nucrete/loot_table/blocks/example_yellowtape_grid.json
+c412286e9432cf24dc7594c8a8bfc1875770b4f4 data/nucrete/loot_table/blocks/example_yellowtape_grid_glow.json
+5932720d3dd0880fc488c9ffa30d0082864e27d6 data/nucrete/loot_table/blocks/example_yellowtape_vertical.json
+243ae4d871b74bd607ad17ab554b800b85562f79 data/nucrete/loot_table/blocks/example_yellowtape_vertical_glow.json
 1b96f8ecf848fd1c0776cb6cfc21b77573f1b865 data/nucrete/loot_table/blocks/lightbreezeblocks.json
 765f36961ffb2ae53835fded3704f6f3f31c8345 data/nucrete/loot_table/blocks/lightpanel.json
 3b10414acae736f51e7bc6e1ea54ebb7daca58fc data/nucrete/loot_table/blocks/lightpanel2.json
